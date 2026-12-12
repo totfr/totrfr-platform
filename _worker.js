@@ -12,7 +12,7 @@ const AUDIO_NAMES = [
   '氛围曲 01', '氛围曲 02', '氛围曲 03', '氛围曲 04', '氛围曲 05',
   '氛围曲 06', '氛围曲 07', '氛围曲 08', '氛围曲 09', '氛围曲 10',
 ];
-const THEME_NAMES = ['苍蓝异瞳', '窗畔暖阳', '紫眸契约', '夜巡猫影', '粉团出击', '魔女小憩', '白翼誓约', '绿窗微风',
+const THEME_NAMES = ['苍蓝异瞳', '窗畔暖阳', '紫眸契约', '夜巡星影', '粉团出击', '魔女小憩', '白翼誓约', '绿窗微风',
   '蓝帽少女', '手稿与她', '星夜背包', '夕照长发', '蓝裙轻舞', '晴空侧颜', '灰发剪影', '呆毛应援',
   '战火之翼', '抱鲨午睡', '茶会小憩', '灯夜回眸', '银发圆环', '紫夜低语', '窗格之约', '制服星光'];
 const TEMPLATES                                     = [
@@ -138,8 +138,8 @@ CREATE TABLE IF NOT EXISTS applications (
 CREATE TABLE IF NOT EXISTS sites (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   owner_id INTEGER NOT NULL, slug TEXT NOT NULL UNIQUE,
-  name TEXT NOT NULL, tagline TEXT NOT NULL DEFAULT '专业游戏护航陪玩 ',
-  game_focus TEXT NOT NULL DEFAULT '无畏契约',
+  name TEXT NOT NULL, tagline TEXT NOT NULL DEFAULT '',
+  game_focus TEXT NOT NULL DEFAULT '',
   custom_domain TEXT NOT NULL DEFAULT '',
   template TEXT NOT NULL DEFAULT 'star', bg_image TEXT NOT NULL DEFAULT '3',
   bg_video INTEGER NOT NULL DEFAULT 0, bg_video_url TEXT NOT NULL DEFAULT '',
@@ -155,7 +155,7 @@ CREATE TABLE IF NOT EXISTS sites (
 CREATE INDEX IF NOT EXISTS idx_sites_owner ON sites(owner_id);
 CREATE TABLE IF NOT EXISTS site_staff (
   id INTEGER PRIMARY KEY AUTOINCREMENT, site_id INTEGER NOT NULL,
-  name TEXT NOT NULL, game TEXT NOT NULL DEFAULT '无畏契约', rank TEXT NOT NULL DEFAULT '钻石',
+  name TEXT NOT NULL, game TEXT NOT NULL DEFAULT '', rank TEXT NOT NULL DEFAULT '',
   avatar TEXT NOT NULL DEFAULT '5', cover TEXT NOT NULL DEFAULT '14',
   tags TEXT NOT NULL DEFAULT '[]', intro TEXT NOT NULL DEFAULT '',
   price INTEGER NOT NULL DEFAULT 58, rating REAL NOT NULL DEFAULT 5,
@@ -166,8 +166,8 @@ CREATE TABLE IF NOT EXISTS site_staff (
 CREATE INDEX IF NOT EXISTS idx_staff_site ON site_staff(site_id);
 CREATE TABLE IF NOT EXISTS site_services (
   id INTEGER PRIMARY KEY AUTOINCREMENT, site_id INTEGER NOT NULL,
-  name TEXT NOT NULL, game TEXT NOT NULL DEFAULT '全游戏',
-  category TEXT NOT NULL DEFAULT '陪玩上分', unit TEXT NOT NULL DEFAULT '小时',
+  name TEXT NOT NULL, game TEXT NOT NULL DEFAULT '',
+  category TEXT NOT NULL DEFAULT '', unit TEXT NOT NULL DEFAULT '',
   price INTEGER NOT NULL DEFAULT 58, cover TEXT NOT NULL DEFAULT '14',
   description TEXT NOT NULL DEFAULT '',
   FOREIGN KEY (site_id) REFERENCES sites(id) ON DELETE CASCADE
@@ -216,17 +216,176 @@ CREATE TABLE IF NOT EXISTS uploads (
   FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS idx_uploads_account ON uploads(account_id);
+
+CREATE TABLE IF NOT EXISTS security_config (
+  k TEXT PRIMARY KEY, v TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS security_state (
+  id INTEGER PRIMARY KEY CHECK (id=1), cool_until INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS ip_blocks (
+  ip TEXT PRIMARY KEY, reason TEXT NOT NULL DEFAULT '', hits INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS access_logs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ip TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', city TEXT NOT NULL DEFAULT '',
+  lat TEXT NOT NULL DEFAULT '', lng TEXT NOT NULL DEFAULT '',
+  ua TEXT NOT NULL DEFAULT '', path TEXT NOT NULL DEFAULT '', method TEXT NOT NULL DEFAULT '',
+  risk TEXT NOT NULL DEFAULT 'normal', action TEXT NOT NULL DEFAULT 'pass',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_logs_created ON access_logs(created_at);
 CREATE TABLE IF NOT EXISTS notices (
   id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL,
   content TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 `;
 
+
+const SEC_DEFAULTS                         = {
+  enabled: 1, bot_filter: 1, ip_limit: 1, ip_per_min: 120, global_per_min: 1500,
+  cooldown_sec: 60, mobile_probe: 1, geo_log: 1, block_root: 1, log_keep: 600,
+};
+const RATE = new Map                                  ();
+const LOGGED = new Map                ();
+let GLOBAL = { t: 0, n: 0 };
+let HITS = { day: '', n: 0, blocked: 0 };
+let SEC_CACHE                                                     = null;
+let BAN_CACHE                                          = null;
+let COOL_CACHE                                       = null;
+
+function clientIp(req         )         {
+  const h = req.headers;
+  return (h.get('cf-connecting-ip') || (h.get('x-forwarded-for') || '').split(',')[0].trim() || 'local').slice(0, 64);
+}
+function clientGeo(req         )                                                              {
+  const cf = (req                                               ).cf || {};
+  const g = (k        , hk        ) => String(cf[k] ?? req.headers.get(hk) ?? '').slice(0, 80);
+  return { country: g('country', 'cf-ipcountry'), city: g('city', 'cf-ipcity'),
+    lat: g('latitude', 'cf-iplatitude'), lng: g('longitude', 'cf-iplongitude') };
+}
+function riskOf(req         )         {
+  const ua = (req.headers.get('user-agent') || '').toLowerCase();
+  const accept = req.headers.get('accept') || '';
+  const lang = req.headers.get('accept-language') || '';
+  if (!ua || ua.length < 12) return 'bot';
+  if (/(bot|crawler|spider|scrapy|curl|wget|python|httpclient|okhttp|java\/|go-http|libwww|perl|ruby|phantom|headless|selenium|puppeteer|playwright|postman|insomnia|apachebench|masscan|nmap|zgrab|sqlmap|nikto|acunetix)/i.test(ua)) return 'bot';
+  if (!accept || !lang) return 'bot';
+  return 'normal';
+}
+async function secCfg(env     )                                  {
+  const now = Date.now();
+  if (SEC_CACHE && now - SEC_CACHE.at < 5000) return SEC_CACHE.cfg;
+  const r = await env.DB.prepare("SELECT v FROM security_config WHERE k='main'").first     ();
+  let cfg = { ...SEC_DEFAULTS };
+  try { if (r?.v) cfg = { ...cfg, ...JSON.parse(String(r.v)) }; } catch { }
+  SEC_CACHE = { cfg, at: now };
+  return cfg;
+}
+async function banSet(env     )                       {
+  const now = Date.now();
+  if (BAN_CACHE && now - BAN_CACHE.at < 5000) return BAN_CACHE.set;
+  const r = await env.DB.prepare('SELECT ip FROM ip_blocks').all     ();
+  const set = new Set((r.results ?? []).map((x) => String(x.ip)));
+  BAN_CACHE = { set, at: now };
+  return set;
+}
+async function coolUntil(env     )                  {
+  const now = Date.now();
+  if (COOL_CACHE && now - COOL_CACHE.at < 3000) return COOL_CACHE.until;
+  const r = await env.DB.prepare('SELECT cool_until FROM security_state WHERE id=1').first     ();
+  const until = Number(r?.cool_until ?? 0);
+  COOL_CACHE = { until, at: now };
+  return until;
+}
+function bump(blocked         ) {
+  const day = new Date().toISOString().slice(0, 10);
+  if (HITS.day !== day) HITS = { day, n: 0, blocked: 0 };
+  HITS.n += 1; if (blocked) HITS.blocked += 1;
+}
+function deny(msg        , status        , retry = 0)           {
+  const h                         = {};
+  if (retry) h['retry-after'] = String(retry);
+  return json({ ok: false, error: msg, blocked: true }, status, h);
+}
+async function writeLog(env     , ctx     , req         , risk        , action        , geo                               ) {
+  const ip = clientIp(req), g = clientGeo(req), now = Date.now();
+  const last = LOGGED.get(ip) || 0;
+  if (action === 'pass' && now - last < 300000) return;
+  LOGGED.set(ip, now);
+  const url = new URL(req.url);
+  const gg = geo || g;
+  ctx.waitUntil(Promise.resolve(env.DB.prepare(`INSERT INTO access_logs (ip,country,city,lat,lng,ua,path,method,risk,action) VALUES (?,?,?,?,?,?,?,?,?,?)`)
+    .bind(ip, g.country, g.city, gg.lat, gg.lng, (req.headers.get('user-agent') || '').slice(0, 220),
+      url.pathname.slice(0, 160), req.method, risk, action).run()).catch(() => { }));
+}
+async function securityGate(ctx     , user                   )                           {
+  const { request, env } = ctx;
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/+$/, '');
+  const isApi = path === '/api' || path.startsWith('/api/');
+  const cfg = await secCfg(env);
+  if (!cfg.enabled) return null;
+  const ip = clientIp(request);
+  const risk = riskOf(request);
+  const superOk = user?.role === 'superadmin';
+  if ((await banSet(env)).has(ip) && !superOk) {
+    bump(true); await writeLog(env, ctx, request, 'banned', 'blacklist');
+    return deny('访问受限', 403);
+  }
+  const until = await coolUntil(env);
+  if (!superOk && until > Date.now()) {
+    bump(true);
+    return deny('系统冷却中，请稍后再试', 503, Math.ceil((until - Date.now()) / 1000));
+  }
+  if (cfg.bot_filter && risk === 'bot' && !superOk) {
+    bump(true); await writeLog(env, ctx, request, 'bot', 'bot_filter');
+    return deny('请求被安全策略拦截', 403);
+  }
+  const now = Date.now(), win = 60000;
+  let e = RATE.get(ip);
+  if (!e || now - e.t > win) { e = { t: now, n: 0 }; RATE.set(ip, e); }
+  e.n += 1;
+  if (!GLOBAL.t || now - GLOBAL.t > win) GLOBAL = { t: now, n: 0 };
+  GLOBAL.n += 1;
+  if (cfg.ip_limit && e.n > cfg.ip_per_min && !superOk) {
+    bump(true); await writeLog(env, ctx, request, 'flood', 'ip_limit');
+    return deny('请求过于频繁，请稍后再试', 429, 30);
+  }
+  if (GLOBAL.n > cfg.global_per_min && !superOk) {
+    const u = now + cfg.cooldown_sec * 1000;
+    await Promise.resolve(env.DB.prepare('UPDATE security_state SET cool_until=? WHERE id=1').bind(u).run()).catch(() => { });
+    COOL_CACHE = { until: u, at: now };
+    bump(true); await writeLog(env, ctx, request, 'flood', 'cooldown');
+    return deny('系统冷却中，请稍后再试', 503, cfg.cooldown_sec);
+  }
+  bump(false);
+  if (!isApi || path === '/api/platform' || path === '/api/sec') await writeLog(env, ctx, request, risk, 'pass');
+  return null;
+}
+
 let ready = false;
 async function ensureReady(env     )                {
   if (ready) return;
   const ddl = DDL.split(';').map((q) => q.trim()).filter(Boolean);
   await env.DB.batch(ddl.map((q) => env.DB.prepare(q)));
+  await env.DB.prepare("INSERT OR IGNORE INTO security_config (k,v) VALUES ('main',?)")
+    .bind(JSON.stringify(SEC_DEFAULTS)).run();
+  await env.DB.prepare("INSERT OR IGNORE INTO security_state (id) VALUES (1)").run();
+  const cleaned = await env.DB.prepare("SELECT v FROM security_config WHERE k='clean_v2'").first     ();
+  if (!cleaned) {
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM site_staff WHERE name IN ('小鸟游','白洲','星野','星野','打手 A','打手 B','打手 C','打手 D')"),
+      env.DB.prepare("DELETE FROM site_services WHERE name IN ('甜蜜陪玩 · 按小时','排位上分 · 单局','一对一教学','娱乐匹配局','服务 A','服务 B','服务 C','服务 D')"),
+      env.DB.prepare("DELETE FROM site_orders WHERE order_no LIKE 'TF2026%'"),
+      env.DB.prepare("DELETE FROM complaints WHERE title IN ('打手迟到')"),
+      env.DB.prepare("DELETE FROM customers WHERE username IN ('user8025','aze','pudding')"),
+      env.DB.prepare("DELETE FROM cust_sessions"),
+      env.DB.prepare("DELETE FROM notices WHERE title LIKE '%开放商家入驻%' OR title LIKE '%100MB%'"),
+      env.DB.prepare("INSERT OR REPLACE INTO security_config (k,v) VALUES ('clean_v2','1')"),
+    ]);
+  }
   const c = await env.DB.prepare('SELECT COUNT(*) AS n FROM accounts').first          ();
   if ((c?.n ?? 0) === 0) {
     const s1 = randomToken().slice(0, 16), s2 = randomToken().slice(0, 16), s3 = randomToken().slice(0, 16);
@@ -242,62 +401,19 @@ async function ensureReady(env     )                {
       p('INSERT OR IGNORE INTO accounts (username,nickname,email,password_hash,salt,role,avatar,storage_used) VALUES (?,?,?,?,?,?,?,?)',
         'demo', '小饼干', 'demo@example.com', h3, s3, 'user', '5', 0),
       p(`INSERT OR IGNORE INTO sites (owner_id,slug,name,tagline,custom_domain,template,bg_image,bg_video,bgm_track,bgm_enabled,announcement_text,views)
-         VALUES (2,?,?,?,?,?,?,?,?,?,?,?)`, 'ace-esports', 'ACE电竞 · 旗舰店', '专业游戏护航陪玩 ', 'ace.example.com', 'star', '3', 0, 'bgm-2.mp3', 1,
-        '欢迎来到本店！下单前请先填写联系方式，打手接单后会主动联系你', 328),
+         VALUES (2,?,?,?,?,?,?,?,?,?,?,?)`, 'ace-esports', 'ACE电竞 · 旗舰店', '欢迎光临', 'ace.example.com', 'star', '3', 0, 'bgm-2.mp3', 1, '', 328),
       p(`INSERT OR IGNORE INTO sites (owner_id,slug,name,tagline,custom_domain,template,bg_image,bg_video,bgm_track,bgm_enabled,announcement_text,views)
-         VALUES (2,?,?,?,?,?,?,?,?,?,?,?)`, 'sky-club', '苍穹陪玩社', '认真上分，也认真复盘 ', 'sky.example.com', 'apple', '2', 1, 'track-3.mp3', 1,
-        '本店已开启动态视频背景，欢迎体验。', 176),
+         VALUES (2,?,?,?,?,?,?,?,?,?,?,?)`, 'sky-club', '苍穹陪玩社', '欢迎光临', 'sky.example.com', 'apple', '2', 1, 'track-3.mp3', 1, '', 176),
       p(`INSERT OR IGNORE INTO sites (owner_id,slug,name,tagline,custom_domain,template,bg_image,bg_video,bgm_track,bgm_enabled,announcement_text,views)
-         VALUES (3,?,?,?,?,?,?,?,?,?,?,?)`, 'cat-house', '星屿陪玩屋', '喵一声，这局就交给我', 'cat.example.com', 'pinkblue', '19', 0, 'bgm-5.mp3', 1,
-        '下单请在备注里写清需求。', 512),
+         VALUES (3,?,?,?,?,?,?,?,?,?,?,?)`, 'star-house', '星屿陪玩屋', '欢迎光临', 'star.example.com', 'pinkblue', '19', 0, 'bgm-5.mp3', 1, '', 512),
       p(`INSERT OR IGNORE INTO applications (account_id,project_name,domain,email,note) VALUES (3,?,?,?,?)`,
         '第二家分店', 'two.example.com', 'demo@example.com', '想再开一个分店'),
       p(`INSERT OR IGNORE INTO notices (title,content) VALUES (?,?)`,
         'Totrfr电竞平台 开放商家入驻', '提交开站申请 → 超级管理员审核通过 → 即可拥有自己的独立陪玩站。'),
       p(`INSERT OR IGNORE INTO notices (title,content) VALUES (?,?)`,
-        '每个商家总存储 100MB', '自己上传的图片 / 音乐 / 视频计入配额，系统内置 24 张插画、15 首 BGM 与动态视频不占额度，可随时清理。'),
+        '每个商家总存储 100MB', '自己上传的图片 / 音乐 / 视频计入配额，系统内置素材不占额度，可随时清理。'),
     ]);
-    const staffPool = [
-      ['小鸟游', '无畏契约', '辐能战魂', '10', '14', 68, '["声音好听","耐心教学","不压力"]', '前职业青训，上分稳、会报点。'],
-      ['白洲', '英雄联盟', '最强王者', '2', '8', 55, '["辅助专精","心态超好"]', '软辅硬辅都能玩，逆风也不摆烂。'],
-      ['星野', '王者荣耀', '荣耀王者', '5', '19', 48, '["全能补位","话痨"]', '五个位置都能补，边打边聊。'],
-      ['星野', '无畏契约', '不朽三', '4', '1', 88, '["残局大师","复盘党"]', '点单附赠赛后复盘。'],
-    ];
-    const svcPool = [
-      ['甜蜜陪玩 · 按小时', '全游戏', '陪玩上分', '小时', 58, '14', '语音连麦，边打边聊'],
-      ['排位上分 · 单局', '无畏契约', '陪玩上分', '局', 38, '17', '指定打手带你打排位'],
-      ['一对一教学', '全游戏', '教学指导', '小时', 98, '8', '复盘 + 专项训练'],
-      ['娱乐匹配局', '英雄联盟', '娱乐局', '局', 28, '2', '不卷胜率，快乐拉满'],
-    ];
-    const batch                        = [];
-    for (let sid = 1; sid <= 3; sid++) {
-      staffPool.slice(0, sid === 2 ? 3 : 4).forEach((s, i) => {
-        batch.push(p('INSERT INTO site_staff (site_id,name,game,rank,avatar,cover,price,tags,intro,rating,orders,hot) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-          sid, s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], 4.8 + i * 0.05, 120 + i * 37, i === 0 ? 1 : 0));
-      });
-      svcPool.forEach((v) => batch.push(p('INSERT INTO site_services (site_id,name,game,category,unit,price,cover,description) VALUES (?,?,?,?,?,?,?,?)',
-        sid, v[0], v[1], v[2], v[3], v[4], v[5], v[6])));
-    }
-    const cs1 = randomToken().slice(0, 16), cs2 = randomToken().slice(0, 16), cs3 = randomToken().slice(0, 16);
-    const ch1 = await hashPassword('123456', cs1), ch2 = await hashPassword('123456', cs2), ch3 = await hashPassword('123456', cs3);
-    batch.push(
-      p('INSERT INTO customers (site_id,username,nickname,password_hash,salt,contact,balance) VALUES (1,?,?,?,?,?,?)', 'user8025', '用户8025', ch1, cs1, 'QQ 4834_1', 98),
-      p('INSERT INTO customers (site_id,username,nickname,password_hash,salt,contact,balance) VALUES (1,?,?,?,?,?,?)', 'aze', '阿泽', ch2, cs2, '微信 aze_77', 240),
-      p('INSERT INTO customers (site_id,username,nickname,password_hash,salt,contact,balance) VALUES (3,?,?,?,?,?,?)', 'pudding', '布丁', ch3, cs3, 'QQ 556677', 56),
-      p(`INSERT INTO site_orders (site_id,order_no,customer_id,customer_name,contact,staff_id,staff_name,service_name,unit,quantity,unit_price,total,note,status,rating,comment,created_at)
-         VALUES (1,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, 'TF20261208001', 2, '阿泽', '微信 aze_77', 1, '小鸟游', '甜蜜陪玩 · 按小时', '小时', 2, 68, 136, '我玩哨位', 'completed', 5, '报点超清楚！', '2026-12-08 20:10'),
-      p(`INSERT INTO site_orders (site_id,order_no,customer_id,customer_name,contact,staff_id,staff_name,service_name,unit,quantity,unit_price,total,note,status,rating,comment,created_at)
-         VALUES (1,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, 'TF20261210002', 1, '用户8025', 'QQ 4834_1', 3, '星野', '娱乐匹配局', '局', 1, 48, 48, '随便玩', 'pending', 0, '', '2026-12-10 19:30'),
-      p(`INSERT INTO site_orders (site_id,order_no,customer_id,customer_name,contact,staff_id,staff_name,service_name,unit,quantity,unit_price,total,note,status,rating,comment,created_at)
-         VALUES (2,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, 'TF20261211003', 2, '阿泽', '微信 aze_77', 5, '小鸟游', '排位上分 · 单局', '局', 3, 68, 204, '想练决斗', 'accepted', 0, '', '2026-12-11 14:02'),
-      p(`INSERT INTO site_orders (site_id,order_no,customer_id,customer_name,contact,staff_id,staff_name,service_name,unit,quantity,unit_price,total,note,status,rating,comment,created_at)
-         VALUES (3,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, 'TF20261207004', 3, '布丁', 'QQ 556677', 9, '星野', '甜蜜陪玩 · 按小时', '小时', 1, 48, 48, '配合默契', 'completed', 5, '体验很好', '2026-12-07 15:20'),
-      p('INSERT INTO complaints (site_id,customer_id,customer_name,title,content,status,created_at) VALUES (1,?,?,?,?,?,?)',
-        1, '用户8025', '打手迟到', '约好 8 点，8 点 20 才上线，希望能改时间。', 'open', '2026-12-09 22:10'),
-      p('INSERT INTO uploads (account_id,site_id,name,size,type,data,created_at) VALUES (2,?,?,?,?,?,?)', 1, '店招-示例.png', 1258291, 'image', '', '2026-12-02 11:00'),
-      p('INSERT INTO uploads (account_id,site_id,name,size,type,data,created_at) VALUES (2,?,?,?,?,?,?)', 1, '店内BGM示例.mp3', 1258291, 'audio', '', '2026-12-03 11:00'),
-    );
-    await env.DB.batch(batch);
+    await env.DB.batch([]);
   }
   ready = true;
 }
@@ -357,6 +473,18 @@ async function onRequest(ctx     )                    {
     await ensureReady(env);
     const user = await currentUser(env, request);
     const cust = await currentCustomer(env, request);
+    const gate = await securityGate(ctx, user);
+    if (gate) return gate;
+    if (path === '/api/geo' && method === 'POST') {
+      const d = await body(request);
+      await writeLog(env, ctx, request, 'normal', 'geo', { lat: str(d.lat).slice(0, 24), lng: str(d.lng).slice(0, 24) });
+      return ok({});
+    }
+    if (path === '/api/device' && method === 'POST') {
+      const d = await body(request);
+      await writeLog(env, ctx, request, str(d.risk, 'device'), 'device');
+      return ok({});
+    }
 
     if (head === 'auth') {
       if (method === 'POST' && a === 'register') {
@@ -414,11 +542,17 @@ async function onRequest(ctx     )                    {
           (SELECT COUNT(*) FROM customers) AS customers`).first     (),
         env.DB.prepare('SELECT * FROM notices ORDER BY id DESC LIMIT 8').all     (),
       ]);
+      const cfg = await secCfg(env);
       return ok({ user: user ? publicAccount(user) : null, brand: BRAND, dev: DEV, qq: QQ,
         storage_limit: STORAGE_LIMIT, stats: { ...(stats ?? {}), templates: TEMPLATES.length, images: 24, audio: AUDIO_FILES.length, video: 1 },
-        notices: notices.results ?? [] });
+        notices: notices.results ?? [],
+        security: { mobile_probe: cfg.mobile_probe, geo_log: cfg.geo_log, block_root: cfg.block_root } });
     }
     if (head === 'assets' && method === 'GET') return ok(assetsPayload());
+    if (head === 'sec' && method === 'GET') {
+      const cfg = await secCfg(env);
+      return ok({ security: { mobile_probe: cfg.mobile_probe, geo_log: cfg.geo_log, block_root: cfg.block_root } });
+    }
 
     if (head === 'applications') {
       if (method === 'GET' && !a) {
@@ -463,27 +597,8 @@ async function onRequest(ctx     )                    {
             `INSERT INTO sites (owner_id,slug,name,tagline,custom_domain,template,bg_image,announcement_text)
              VALUES (?,?,?,?,?,?,?,?)`,
           ).bind(num(ap.account_id), slugify(str(ap.project_name)) + '-' + uid().slice(-4), str(ap.project_name),
-            '欢迎来到 ' + str(ap.project_name) + ' ', dm, tpl, bg, '欢迎来到本店！下单前请先填写联系方式').run();
+            '欢迎光临', dm, tpl, bg, '').run();
           siteId = num(res.meta?.last_row_id, 0);
-          const q = (sql        , ...v           ) => env.DB.prepare(sql).bind(...v);
-          await env.DB.batch([
-            q('INSERT INTO site_staff (site_id,name,game,rank,avatar,cover,price,tags,intro,rating,orders,hot) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-              siteId, '小鸟游', '无畏契约', '辐能战魂', '10', '14', 68, '["声音好听","耐心教学"]', '前职业青训，上分稳。', 4.9, 128, 1),
-            q('INSERT INTO site_staff (site_id,name,game,rank,avatar,cover,price,tags,intro,rating,orders,hot) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-              siteId, '白洲', '英雄联盟', '最强王者', '2', '8', 55, '["辅助专精"]', '软辅硬辅都能玩。', 4.9, 165, 0),
-            q('INSERT INTO site_staff (site_id,name,game,rank,avatar,cover,price,tags,intro,rating,orders,hot) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-              siteId, '星野', '王者荣耀', '荣耀王者', '5', '19', 48, '["全能补位"]', '五个位置都能补。', 5.0, 203, 0),
-            q('INSERT INTO site_staff (site_id,name,game,rank,avatar,cover,price,tags,intro,rating,orders,hot) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-              siteId, '星野', '无畏契约', '不朽三', '4', '1', 88, '["复盘党"]', '点单附赠赛后复盘。', 4.8, 96, 0),
-            q('INSERT INTO site_services (site_id,name,game,category,unit,price,cover,description) VALUES (?,?,?,?,?,?,?,?)',
-              siteId, '甜蜜陪玩 · 按小时', '全游戏', '陪玩上分', '小时', 58, '14', '语音连麦，边打边聊'),
-            q('INSERT INTO site_services (site_id,name,game,category,unit,price,cover,description) VALUES (?,?,?,?,?,?,?,?)',
-              siteId, '排位上分 · 单局', '无畏契约', '陪玩上分', '局', 38, '17', '指定打手带你打排位'),
-            q('INSERT INTO site_services (site_id,name,game,category,unit,price,cover,description) VALUES (?,?,?,?,?,?,?,?)',
-              siteId, '一对一教学', '全游戏', '教学指导', '小时', 98, '8', '复盘 + 专项训练'),
-            q('INSERT INTO site_services (site_id,name,game,category,unit,price,cover,description) VALUES (?,?,?,?,?,?,?,?)',
-              siteId, '娱乐匹配局', '英雄联盟', '娱乐局', '局', 28, '2', '不卷胜率，快乐拉满'),
-          ]);
         } else if (str(d.status) !== 'rejected') return fail('请选择通过或驳回');
         await env.DB.prepare("UPDATE applications SET status=?,admin_note=?,template=?,bg_image=?,domain=?,site_id=?,reviewed_at=datetime('now') WHERE id=?")
           .bind(str(d.status), str(d.admin_note).slice(0, 200), tpl, bg, dm, siteId, num(a)).run();
@@ -517,7 +632,7 @@ async function onRequest(ctx     )                    {
         const d = await body(request);
         const KEYS                                                        = {
           name: (v, o) => str(v, str(o)).slice(0, 30), tagline: (v, o) => str(v, str(o)).slice(0, 60),
-          game_focus: (v, o) => str(v, str(o, '无畏契约')), custom_domain: (v, o) => str(v, str(o)).slice(0, 120),
+          game_focus: (v, o) => str(v, str(o)), custom_domain: (v, o) => str(v, str(o)).slice(0, 120),
           template: (v, o) => str(v, str(o, 'star')), bg_image: (v, o) => themeId(v, str(o, '3')),
           bg_video: (v, o) => v !== undefined ? (v ? 1 : 0) : num(o, 0),
           bg_video_url: (v, o) => str(v, str(o)).slice(0, 300),
@@ -546,11 +661,11 @@ async function onRequest(ctx     )                    {
         const tags = JSON.stringify(Array.isArray(d.tags) ? (d.tags             ).map((x) => str(x)) : []);
         if (num(d.id) > 0) {
           await env.DB.prepare('UPDATE site_staff SET name=?,game=?,rank=?,avatar=?,cover=?,price=?,tags=?,intro=?,hot=?,status=? WHERE id=? AND site_id=?')
-            .bind(str(d.name), str(d.game, '无畏契约'), str(d.rank, '钻石'), themeId(d.avatar, '5'), themeId(d.cover, '14'),
+            .bind(str(d.name), str(d.game), str(d.rank, '钻石'), themeId(d.avatar, '5'), themeId(d.cover, '14'),
               num(d.price, 58), tags, str(d.intro), d.hot ? 1 : 0, str(d.status, 'on') === 'off' ? 'off' : 'on', num(d.id), num(a)).run();
         } else {
           await env.DB.prepare('INSERT INTO site_staff (site_id,name,game,rank,avatar,cover,price,tags,intro,hot,status) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
-            .bind(num(a), str(d.name), str(d.game, '无畏契约'), str(d.rank, '钻石'), themeId(d.avatar, '5'), themeId(d.cover, '14'),
+            .bind(num(a), str(d.name), str(d.game), str(d.rank, '钻石'), themeId(d.avatar, '5'), themeId(d.cover, '14'),
               num(d.price, 58), tags, str(d.intro), d.hot ? 1 : 0, str(d.status, 'on') === 'off' ? 'off' : 'on').run();
         }
         return ok({});
@@ -637,13 +752,14 @@ async function onRequest(ctx     )                    {
 
       if (method === 'GET' && !b) {
         await env.DB.prepare('UPDATE sites SET views=views+1 WHERE id=?').bind(sid).run();
-        const [staff, services, reviews, myOrders, myComplaints, hall, uploads] = await Promise.all([
+        const [staff, services, reviews, myOrders, myComplaints, hall, allOrders, uploads] = await Promise.all([
           env.DB.prepare("SELECT * FROM site_staff WHERE site_id=? AND status='on' ORDER BY hot DESC, orders DESC").bind(sid).all     (),
           env.DB.prepare('SELECT * FROM site_services WHERE site_id=? ORDER BY id ASC').bind(sid).all     (),
           env.DB.prepare("SELECT * FROM site_orders WHERE site_id=? AND status='completed' AND rating>0 ORDER BY id DESC LIMIT 5").bind(sid).all     (),
           myCust ? env.DB.prepare('SELECT * FROM site_orders WHERE site_id=? AND customer_id=? ORDER BY id DESC').bind(sid, myCust.id).all     () : Promise.resolve({ results: [] }),
           myCust ? env.DB.prepare('SELECT * FROM complaints WHERE site_id=? AND customer_id=? ORDER BY id DESC').bind(sid, myCust.id).all     () : Promise.resolve({ results: [] }),
           env.DB.prepare("SELECT * FROM site_orders WHERE site_id=? AND status='pending' ORDER BY id DESC").bind(sid).all     (),
+          env.DB.prepare('SELECT id,order_no,customer_name,contact,service_name,staff_name,unit,quantity,total,status,note,created_at FROM site_orders WHERE site_id=? ORDER BY id DESC LIMIT 200').bind(sid).all     (),
           env.DB.prepare('SELECT id,name,size,type,data FROM uploads WHERE account_id=?').bind(num(ps.owner_id)).all     (),
         ]);
         return ok({
@@ -651,7 +767,7 @@ async function onRequest(ctx     )                    {
           staff: (staff.results ?? []).map(shapeStaff), services: services.results ?? [],
           reviews: reviews.results ?? [], customer: myCust ? publicCustomer(myCust) : null,
           my_orders: myOrders.results ?? [], my_complaints: myComplaints.results ?? [],
-          hall: hall.results ?? [], uploads: uploads.results ?? [],
+          hall: hall.results ?? [], orders_full: allOrders.results ?? [], uploads: uploads.results ?? [],
         });
       }
       if (b === 'auth' && c === 'register' && method === 'POST') {
@@ -804,6 +920,68 @@ async function onRequest(ctx     )                    {
         await env.DB.prepare('DELETE FROM sites WHERE id=?').bind(num(b)).run();
         return ok({});
       }
+
+      if (a === 'security' && method === 'GET') {
+        const cc = await secCfg(env);
+        await Promise.resolve(env.DB.prepare('DELETE FROM access_logs WHERE id NOT IN (SELECT id FROM access_logs ORDER BY id DESC LIMIT ?)')
+          .bind(cc.log_keep).run()).catch(() => { });
+        const [blocks, logs, st] = await Promise.all([
+          env.DB.prepare('SELECT * FROM ip_blocks ORDER BY created_at DESC LIMIT 200').all     (),
+          env.DB.prepare('SELECT * FROM access_logs ORDER BY id DESC LIMIT 200').all     (),
+          env.DB.prepare('SELECT cool_until FROM security_state WHERE id=1').first     (),
+        ]);
+        return ok({
+          config: await secCfg(env), blocks: blocks.results ?? [], logs: logs.results ?? [],
+          stats: { today_hits: HITS.n, blocked_hits: HITS.blocked,
+            blocks: (blocks.results || []).length,
+            cooldown: Math.max(0, Number(st?.cool_until ?? 0) - Date.now()) },
+        });
+      }
+      if (a === 'security' && b === 'config' && method === 'POST') {
+        const d = await body(request), c = await secCfg(env);
+        Object.keys(SEC_DEFAULTS).forEach((k) => { if (d[k] !== undefined) c[k] = num(d[k]); });
+        c.ip_per_min = Math.max(3, Math.min(10000, c.ip_per_min));
+        c.global_per_min = Math.max(10, Math.min(100000, c.global_per_min));
+        c.cooldown_sec = Math.max(5, Math.min(3600, c.cooldown_sec));
+        c.log_keep = Math.max(50, Math.min(5000, c.log_keep));
+        await env.DB.prepare("UPDATE security_config SET v=? WHERE k='main'").bind(JSON.stringify(c)).run();
+        SEC_CACHE = null;
+        return ok({ config: c });
+      }
+      if (a === 'security' && b === 'block' && method === 'POST') {
+        const d = await body(request), ip = str(d.ip).trim().slice(0, 64);
+        if (!ip) return fail('IP 不能为空');
+        await env.DB.prepare('INSERT INTO ip_blocks (ip,reason) VALUES (?,?) ON CONFLICT(ip) DO UPDATE SET reason=excluded.reason')
+          .bind(ip, str(d.reason).slice(0, 120)).run();
+        BAN_CACHE = null;
+        return ok({});
+      }
+      if (a === 'security' && b === 'unblock' && method === 'POST') {
+        const d = await body(request);
+        await env.DB.prepare('DELETE FROM ip_blocks WHERE ip=?').bind(str(d.ip)).run();
+        BAN_CACHE = null;
+        return ok({});
+      }
+      if (a === 'security' && b === 'cooldown' && method === 'POST') {
+        await env.DB.prepare('UPDATE security_state SET cool_until=0 WHERE id=1').run();
+        COOL_CACHE = { until: 0, at: 0 }; GLOBAL = { t: 0, n: 0 }; RATE.clear();
+        return ok({});
+      }
+      if (a === 'security' && b === 'logs-clear' && method === 'POST') {
+        await env.DB.prepare('DELETE FROM access_logs').run();
+        HITS.blocked = 0; LOGGED.clear();
+        return ok({});
+      }
+      if (a === 'security' && b === 'clean-seed' && method === 'POST') {
+        await env.DB.batch([
+          env.DB.prepare('DELETE FROM site_staff'), env.DB.prepare('DELETE FROM site_services'),
+          env.DB.prepare('DELETE FROM site_orders'), env.DB.prepare('DELETE FROM complaints'),
+          env.DB.prepare('DELETE FROM customers'), env.DB.prepare('DELETE FROM cust_sessions'),
+          env.DB.prepare("DELETE FROM notices WHERE title LIKE '%开放商家入驻%' OR title LIKE '%100MB%'"),
+        ]);
+        return ok({});
+      }
+
       if (a === 'notices' && method === 'POST') {
         const d = await body(request), title = str(d.title).trim();
         if (!title) return fail('公告标题不能为空');
