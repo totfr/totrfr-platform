@@ -1434,9 +1434,13 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         headers: data ? { 'content-type': 'application/json' } : {},
         body: data ? JSON.stringify(data) : undefined,
       });
-    } catch (e) { throw new Error('后端未就绪：请确认 functions 已部署、D1 变量名填 DB'); }
-    var j = await res.json().catch(function () { return { ok: false, error: '后端未就绪：请确认 functions 已部署、D1 变量名填 DB' }; });
-    if (!j.ok) throw new Error(j.error || '请求失败');
+    } catch (e) { throw new Error('连接中，请稍后重试'); }
+    var j = await res.json().catch(function () { return { ok: false, error: '连接中，请稍后重试' }; });
+    if (!j.ok) {
+      var msg = j.error || '请求失败';
+      if (/SQL|D1_|EXEC|Error|undefined|not found|TypeError/i.test(msg)) msg = '服务暂时不可用，请稍后重试';
+      throw new Error(msg);
+    }
     return j;
   }
 

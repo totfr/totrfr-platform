@@ -1,33 +1,3 @@
-
-                                                                                                                    
-                               
-                                                  
-                                                             
-                                           
-                                           
- 
-                      
-                                              
-                                                                                
-                                                                      
- 
-                                
-               
-                                                             
-                                                                        
- 
-                      
-                                                                                                     
-                                                                                         
- 
-                       
-                                                                                                       
-                                                                       
- 
-                                                                              
-                                
-                                   
-
 const BRAND = 'Totrfr电竞平台';
 const DEV = 'Totrfr';
 const QQ = '加入QQ频道：#腾讯频道：pd51699318';
@@ -168,7 +138,7 @@ CREATE TABLE IF NOT EXISTS applications (
 CREATE TABLE IF NOT EXISTS sites (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   owner_id INTEGER NOT NULL, slug TEXT NOT NULL UNIQUE,
-  name TEXT NOT NULL, tagline TEXT NOT NULL DEFAULT '专业游戏护航陪玩 ✦',
+  name TEXT NOT NULL, tagline TEXT NOT NULL DEFAULT '专业游戏护航陪玩 ',
   game_focus TEXT NOT NULL DEFAULT '无畏契约',
   custom_domain TEXT NOT NULL DEFAULT '',
   template TEXT NOT NULL DEFAULT 'star', bg_image TEXT NOT NULL DEFAULT '3',
@@ -255,7 +225,8 @@ CREATE TABLE IF NOT EXISTS notices (
 let ready = false;
 async function ensureReady(env     )                {
   if (ready) return;
-  await env.DB.exec(DDL);
+  const ddl = DDL.split(';').map((q) => q.trim()).filter(Boolean);
+  await env.DB.batch(ddl.map((q) => env.DB.prepare(q)));
   const c = await env.DB.prepare('SELECT COUNT(*) AS n FROM accounts').first          ();
   if ((c?.n ?? 0) === 0) {
     const s1 = randomToken().slice(0, 16), s2 = randomToken().slice(0, 16), s3 = randomToken().slice(0, 16);
@@ -271,13 +242,13 @@ async function ensureReady(env     )                {
       p('INSERT OR IGNORE INTO accounts (username,nickname,email,password_hash,salt,role,avatar,storage_used) VALUES (?,?,?,?,?,?,?,?)',
         'demo', '小饼干', 'demo@example.com', h3, s3, 'user', '5', 0),
       p(`INSERT OR IGNORE INTO sites (owner_id,slug,name,tagline,custom_domain,template,bg_image,bg_video,bgm_track,bgm_enabled,announcement_text,views)
-         VALUES (2,?,?,?,?,?,?,?,?,?,?,?)`, 'ace-esports', 'ACE电竞 · 旗舰店', '专业游戏护航陪玩 ✦', 'ace.example.com', 'star', '3', 0, 'bgm-2.mp3', 1,
-        '欢迎来到本店！下单前请先填写联系方式，打手接单后会主动联系你～', 328),
+         VALUES (2,?,?,?,?,?,?,?,?,?,?,?)`, 'ace-esports', 'ACE电竞 · 旗舰店', '专业游戏护航陪玩 ', 'ace.example.com', 'star', '3', 0, 'bgm-2.mp3', 1,
+        '欢迎来到本店！下单前请先填写联系方式，打手接单后会主动联系你', 328),
       p(`INSERT OR IGNORE INTO sites (owner_id,slug,name,tagline,custom_domain,template,bg_image,bg_video,bgm_track,bgm_enabled,announcement_text,views)
-         VALUES (2,?,?,?,?,?,?,?,?,?,?,?)`, 'sky-club', '苍穹陪玩社', '认真上分，也认真复盘 ✦', 'sky.example.com', 'apple', '2', 1, 'track-3.mp3', 1,
+         VALUES (2,?,?,?,?,?,?,?,?,?,?,?)`, 'sky-club', '苍穹陪玩社', '认真上分，也认真复盘 ', 'sky.example.com', 'apple', '2', 1, 'track-3.mp3', 1,
         '本店已开启动态视频背景，欢迎体验。', 176),
       p(`INSERT OR IGNORE INTO sites (owner_id,slug,name,tagline,custom_domain,template,bg_image,bg_video,bgm_track,bgm_enabled,announcement_text,views)
-         VALUES (3,?,?,?,?,?,?,?,?,?,?,?)`, 'cat-house', '星屿陪玩屋', '这局交给我', 'cat.example.com', 'pinkblue', '19', 0, 'bgm-5.mp3', 1,
+         VALUES (3,?,?,?,?,?,?,?,?,?,?,?)`, 'cat-house', '星屿陪玩屋', '喵一声，这局就交给我', 'cat.example.com', 'pinkblue', '19', 0, 'bgm-5.mp3', 1,
         '下单请在备注里写清需求。', 512),
       p(`INSERT OR IGNORE INTO applications (account_id,project_name,domain,email,note) VALUES (3,?,?,?,?)`,
         '第二家分店', 'two.example.com', 'demo@example.com', '想再开一个分店'),
@@ -492,7 +463,7 @@ async function onRequest(ctx     )                    {
             `INSERT INTO sites (owner_id,slug,name,tagline,custom_domain,template,bg_image,announcement_text)
              VALUES (?,?,?,?,?,?,?,?)`,
           ).bind(num(ap.account_id), slugify(str(ap.project_name)) + '-' + uid().slice(-4), str(ap.project_name),
-            '欢迎来到 ' + str(ap.project_name) + ' ✦', dm, tpl, bg, '欢迎来到本店！下单前请先填写联系方式～').run();
+            '欢迎来到 ' + str(ap.project_name) + ' ', dm, tpl, bg, '欢迎来到本店！下单前请先填写联系方式').run();
           siteId = num(res.meta?.last_row_id, 0);
           const q = (sql        , ...v           ) => env.DB.prepare(sql).bind(...v);
           await env.DB.batch([
@@ -843,7 +814,7 @@ async function onRequest(ctx     )                    {
 
     return fail('接口不存在', 404);
   } catch (err) {
-    return fail(`服务异常：${err instanceof Error ? err.message : '未知错误'}`, 500);
+    return fail('服务暂时不可用，请稍后重试', 500);
   }
 }
 
