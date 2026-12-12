@@ -8,10 +8,6 @@
   <title>Totrfr电竞平台 · 多店陪玩系统</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmOGZkMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzliNmJmZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZThkY2ZmIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTciIGZpbGw9InVybCgjYmcpIi8+CiAgPHBhdGggZD0iTTMyIDlsNi42IDE1LjRMNTQgMzFsLTE1LjQgNi42TDMyIDUzbC02LjYtMTUuNEwxMCAzMWwxNS40LTYuNnoiIGZpbGw9InVybCgjcykiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMxIiByPSI0LjUiIGZpbGw9IiNhMjYzZmYiIG9wYWNpdHk9Ii44NSIvPgo8L3N2Zz4K" type="image/svg+xml" />
   <style>
-/* ============================================================
-   Totrfr电竞平台 · 多店陪玩系统
-   亮色二次元视觉 —— 背景直接使用资源包插画，不做暗色压罩
-   ============================================================ */
 :root {
   --ink: #2c3159;
   --ink-2: #5b648e;
@@ -54,7 +50,6 @@ img { display: block; max-width: 100%; }
 ::-webkit-scrollbar-thumb { background: rgba(139,108,255,.38); border-radius: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
-/* ------------------------------------------------- 背景：资源包插画铺满 */
 .bg-layer { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #eef3ff; }
 .bg-hero {
   position: absolute; inset: 0;
@@ -62,7 +57,6 @@ img { display: block; max-width: 100%; }
   animation: heroDrift 30s ease-in-out infinite alternate;
   transition: background-image .6s ease;
 }
-/* 只加很淡的白色柔光，保留插画原本的明亮色彩 */
 .bg-hero::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.30) 38%, rgba(238,243,255,.78) 74%, #eef3ff 100%);
@@ -78,7 +72,6 @@ img { display: block; max-width: 100%; }
 }
 @keyframes heroDrift { from { transform: scale(1.02) translateX(-.8%); } to { transform: scale(1.08) translateX(1%); } }
 
-/* ---------------------------------------------------------- 顶栏（白玻璃） */
 .topbar {
   position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 18px;
   padding: 11px clamp(14px, 4vw, 44px); border-bottom: 1px solid rgba(255,255,255,.8);
@@ -116,7 +109,6 @@ img { display: block; max-width: 100%; }
 .user-chip b { font-weight: 600; }
 .user-chip .role { color: var(--gold); font-size: 10px; font-weight: 700; }
 
-/* ---------------------------------------------------------- 通用 */
 .view { max-width: 1240px; margin: 0 auto; padding: clamp(22px, 4vw, 40px) clamp(14px, 4vw, 40px) 80px; min-height: 62vh; }
 .fade-in { animation: fadeUp .5s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -206,7 +198,6 @@ table.data tbody tr:hover { background: rgba(139,108,255,.06); }
 .progress { height: 7px; border-radius: 7px; background: rgba(120,140,200,.16); overflow: hidden; }
 .progress > i { display: block; height: 100%; border-radius: 7px; background: var(--grad); }
 
-/* ---------------------------------------------------------- Hero（亮） */
 .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: center; padding: 8px 0 4px; }
 .hero-kicker { display: inline-flex; align-items: center; gap: 9px; font-size: 11px; letter-spacing: 3px; font-weight: 700; color: #e0508d; margin-bottom: 14px; }
 .hero-kicker::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: var(--pink); }
@@ -230,7 +221,6 @@ table.data tbody tr:hover { background: rgba(139,108,255,.06); }
 .hero-art .art-label small { color: #a1508f; letter-spacing: 2px; font-size: 10px; font-weight: 700; }
 .hero-art .corner { position: absolute; z-index: 2; top: 14px; right: 14px; }
 
-/* 快捷入口 */
 .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 30px; }
 .quick a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 15px; border: 1px solid rgba(255,255,255,.9); background: var(--paper); box-shadow: var(--shadow); transition: .24s; }
 .quick a:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(165,107,255,.4); }
@@ -238,7 +228,6 @@ table.data tbody tr:hover { background: rgba(139,108,255,.06); }
 .quick b { display: block; font-size: 13px; }
 .quick small { color: var(--ink-3); font-size: 10px; letter-spacing: 1px; }
 
-/* 打手卡片 —— 点单系统核心 */
 .staff-card { display: flex; flex-direction: column; overflow: hidden; transition: .26s; border: 1px solid rgba(255,255,255,.95); }
 .staff-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(165,107,255,.42); }
 .staff-cover { position: relative; height: 190px; overflow: hidden; }
@@ -259,7 +248,6 @@ table.data tbody tr:hover { background: rgba(139,108,255,.06); }
 .price { font-size: 19px; font-weight: 900; color: #e0508d; font-variant-numeric: tabular-nums; }
 .price small { font-size: 11px; color: var(--ink-3); font-weight: 500; }
 
-/* 服务项目 */
 .service-card { display: flex; gap: 13px; padding: 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,.9); background: var(--paper); box-shadow: var(--shadow); transition: .22s; align-items: center; }
 .service-card:hover { transform: translateY(-3px); border-color: rgba(165,107,255,.4); }
 .service-card img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex: 0 0 auto; }
@@ -270,7 +258,6 @@ table.data tbody tr:hover { background: rgba(139,108,255,.06); }
 .service-card .sp b { display: block; color: #e0508d; font-size: 16px; }
 .service-card .sp small { color: var(--ink-3); font-size: 10px; }
 
-/* 评价 / 订单 */
 .review-item { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .review-item:last-child { border-bottom: 0; }
 .review-item img { width: 44px; height: 44px; border-radius: 13px; object-fit: cover; flex: 0 0 auto; }
@@ -286,7 +273,6 @@ table.data tbody tr:hover { background: rgba(139,108,255,.06); }
 .order-card .oc { text-align: right; white-space: nowrap; }
 .order-card .oc b { display: block; color: #e0508d; font-size: 17px; }
 
-/* 公告 */
 .announce-item { display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
 .announce-item:last-child { border-bottom: 0; }
 .announce-item img { width: 76px; height: 60px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; }
@@ -295,7 +281,6 @@ table.data tbody tr:hover { background: rgba(139,108,255,.06); }
 .announce-item p { margin: 0; color: var(--ink-2); font-size: 12px; line-height: 1.7; }
 .announce-item time { color: var(--ink-3); font-size: 10px; white-space: nowrap; }
 
-/* 登录 / 个人中心 / 后台 */
 .auth-wrap { display: grid; grid-template-columns: 1fr 1fr; min-height: 470px; overflow: hidden; max-width: 900px; margin: 16px auto; }
 .auth-art { position: relative; }
 .auth-art img { width: 100%; height: 100%; object-fit: cover; min-height: 470px; }
@@ -307,7 +292,6 @@ table.data tbody tr:hover { background: rgba(139,108,255,.06); }
 .tabs { display: flex; gap: 6px; padding: 4px; border-radius: 12px; background: rgba(139,108,255,.08); margin-bottom: 22px; }
 .tabs button { flex: 1; padding: 8px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-2); font-weight: 600; transition: .2s; }
 .tabs button.active { background: var(--grad); color: #fff; box-shadow: var(--glow); }
-.demo-tip { margin-top: 16px; padding: 11px 13px; border-radius: 12px; border: 1px dashed rgba(245,168,60,.6); background: rgba(245,168,60,.1); font-size: 11px; color: #9a6610; line-height: 1.9; }
 
 .profile-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .profile-head img { width: 78px; height: 78px; border-radius: 21px; object-fit: cover; border: 3px solid #fff; box-shadow: var(--glow); }
@@ -329,7 +313,6 @@ table.data tbody tr:hover { background: rgba(139,108,255,.06); }
 .kpi b { display: block; font-size: 27px; font-variant-numeric: tabular-nums; }
 .kpi small { color: var(--ink-3); font-size: 11px; letter-spacing: 1px; font-weight: 600; }
 
-/* Modal / Toast */
 .modal-root { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; }
 .modal-mask { position: absolute; inset: 0; background: rgba(60, 70, 120, .38); backdrop-filter: blur(6px); }
 .modal-box {
@@ -349,7 +332,7 @@ table.data tbody tr:hover { background: rgba(139,108,255,.06); }
 .loading { display: grid; place-items: center; gap: 14px; padding: 90px 0; color: var(--ink-3); }
 .spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(139,108,255,.18); border-top-color: var(--pink); animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.footer { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 24px clamp(14px,4vw,44px); border-top: 1px solid rgba(255,255,255,.9); color: #5b648e; font-size: 11px; background: rgba(255,255,255,.5); }
+.footer { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 24px clamp(14px,4vw,44px); border-top: 1px solid rgba(255,255,255,.9); color: #5b648e; font-size: 11px; background: rgba(255,255,255,.5); }
 .music-bar { position: fixed; z-index: 45; right: 16px; bottom: 18px; display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: 14px; border: 1px solid #fff; background: rgba(255,255,255,.94); box-shadow: var(--shadow-lg); }
 .music-info { min-width: 84px; line-height: 1.25; }
 .music-info b { display: block; font-size: 11px; }
@@ -358,7 +341,6 @@ table.data tbody tr:hover { background: rgba(139,108,255,.06); }
 .cat-video { width: 100%; border-radius: 14px; background: #000; max-height: 60vh; }
 .rank-badge { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font-weight: 800; background: rgba(139,108,255,.12); color: var(--violet); }
 
-/* ---------------------------------------------------------- 响应式 */
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr; }
   .hero-art { aspect-ratio: 16 / 9; max-height: 340px; }
@@ -390,15 +372,12 @@ table.data tbody tr:hover { background: rgba(139,108,255,.06); }
   .announce-item img { width: 58px; height: 50px; }
   .music-bar { right: 10px; bottom: 10px; padding: 7px 9px; }
   .music-bar input[type=range] { display: none; }
-  .footer { justify-content: center; text-align: center; }
+  .footer { justify-content: center; text-align: center; padding: 18px 14px; }
   .toast-wrap { left: 12px; right: 12px; top: 108px; }
   .toast { max-width: none; }
   .modal-head, .modal-body, .modal-foot { padding-left: 16px; padding-right: 16px; }
 }
 
-/* ============================================================
-   建站平台层：控制台 / 编辑器 / 资源库 / 公开站点 / 超管
-   ============================================================ */
 .video-bg {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   opacity: .55; pointer-events: none;
@@ -522,9 +501,6 @@ table.data tbody tr:hover { background: rgba(139,108,255,.06); }
   .public-bar { flex-direction: column; align-items: flex-start; }
 }
 
-/* ============================================================
-   Totrfr电竞平台 · 落地页（深蓝紫渐变）/ 顾客端（粉紫）/ 移动导航
-   ============================================================ */
 body.mode-landing {
   background: linear-gradient(165deg, #1d2a5c 0%, #2a2a62 42%, #553b6d 76%, #82506a 100%);
 }
@@ -578,7 +554,6 @@ body.mode-landing .footer { background: rgba(20,28,64,.4); border-top-color: rgb
 .landing-foot b { display: block; font-size: 13px; margin-bottom: 6px; }
 .landing-foot small { color: #b2bbe0; font-size: 11px; line-height: 1.8; }
 
-/* ---- 顾客端（粉紫，参考截图） ---- */
 body.mode-client { background: linear-gradient(180deg, #f3b9ec 0%, #f9d6f3 40%, #fdeafb 100%); }
 body.mode-client .bg-layer { background: transparent; }
 body.mode-client .bg-hero { background-position: center top; }
@@ -665,7 +640,6 @@ body.mode-client .footer { display: none; }
   .mobile-nav { display: none !important; }
 }
 
-/* 身份切换底部弹层 */
 .modal-root.sheet { align-items: flex-end; padding: 0; }
 .modal-root.sheet .modal-mask { background: rgba(60,40,80,.32); backdrop-filter: blur(11px); }
 .modal-root.sheet .modal-box {
@@ -689,7 +663,6 @@ body.mode-client .footer { display: none; }
 .role-opt b { display: block; font-size: 16px; }
 .role-opt small { color: #8b8396; font-size: 12px; }
 
-/* 存储 / 申请 / 审核 / 模板 */
 .storage-bar { height: 9px; border-radius: 9px; background: rgba(120,140,200,.18); overflow: hidden; }
 .storage-bar i { display: block; height: 100%; background: var(--grad); }
 .storage-num { font-size: 12px; color: var(--ink-2); }
@@ -722,6 +695,20 @@ body.mode-client .footer { display: none; }
   .about-grid { grid-template-columns: 1fr; }
 }
 
+.ico { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.16em; fill: currentColor; flex: none; }
+.brand-mark svg { width: 22px; height: 22px; }
+.footer-mark { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 7px; background: var(--grad); color: #fff; }
+.footer-mark svg { width: 13px; height: 13px; fill: #fff; }
+.footer { font-size: 12px; letter-spacing: .5px; }
+.empty .em .ico, .mn-ic .ico { width: 30px; height: 30px; }
+
+.ico { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.16em; fill: currentColor; flex: none; }
+.brand-mark svg { width: 22px; height: 22px; }
+.footer-mark { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 7px; background: var(--grad); color: #fff; }
+.footer-mark svg { width: 13px; height: 13px; fill: #fff; }
+.footer { font-size: 12px; letter-spacing: .5px; }
+.empty .em .ico, .mn-ic .ico { width: 30px; height: 30px; }
+
 </style>
 </head>
 <body class="mode-landing">
@@ -736,7 +723,7 @@ body.mode-client .footer { display: none; }
 
   <header class="topbar" id="topbar">
     <a class="brand" href="#/" aria-label="Totrfr电竞平台首页">
-      <span class="brand-mark">✦</span>
+      <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="bmg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><path fill="url(#bmg)" d="M12 1.8L14.7 9.3L22.2 12L14.7 14.7L12 22.2L9.3 14.7L1.8 12L9.3 9.3Z"/></svg></span>
       <span class="brand-text"><b>Totrfr</b><small>ESPORTS PLATFORM</small></span>
     </a>
     <nav class="nav" id="nav">
@@ -748,22 +735,21 @@ body.mode-client .footer { display: none; }
       <a href="#/super" data-nav="/super" class="nav-admin" hidden>超级管理</a>
     </nav>
     <div class="top-actions">
-      <button class="icon-btn" id="bgmBtn" title="背景音乐" aria-label="背景音乐开关">♪</button>
+      <button class="icon-btn" id="bgmBtn" title="背景音乐" aria-label="背景音乐开关"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="17" r="3"/><circle cx="17" cy="15" r="3"/></svg></button>
       <button class="btn btn-ghost btn-sm" id="authBtn">登录 / 注册</button>
       <div class="user-chip" id="userChip" hidden></div>
     </div>
   </header>
 
   <main id="view" class="view" aria-live="polite">
-    <div class="loading"><span class="spinner"></span><p>正在进入 Totrfr电竞平台…</p></div>
+    <div class="loading"><span class="spinner"></span></div>
   </main>
 
   <nav class="mobile-nav" id="mobileNav" hidden></nav>
 
   <footer class="footer">
-    <span>✦ Totrfr电竞平台 · 多店陪玩系统</span>
-    <span id="modeHint">Cloudflare Pages · D1</span>
-    <span>关于我们 · 总开发：Totrfr　|　联系我们 · 加入QQ频道：#腾讯频道：pd51699318</span>
+    <span class="footer-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z"/></svg></span>
+    <span>Totrfr电竞平台</span>
   </footer>
 
   <div class="modal-root" id="modalRoot" hidden>
@@ -773,31 +759,57 @@ body.mode-client .footer { display: none; }
   <div class="toast-wrap" id="toastWrap" aria-live="assertive"></div>
 
   <div class="music-bar" id="musicBar" hidden>
-    <button class="icon-btn" id="bgmPrev" aria-label="上一首">⏮</button>
-    <div class="music-info"><b id="bgmTitle">背景音乐 01</b><small id="bgmState">已关闭</small></div>
-    <button class="icon-btn" id="bgmNext" aria-label="下一首">⏭</button>
+    <button class="icon-btn" id="bgmPrev" aria-label="上一首"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg></button>
+    <div class="music-info"><b id="bgmTitle">背景音乐</b><span class="music-dot" id="bgmState"></span></div>
+    <button class="icon-btn" id="bgmNext" aria-label="下一首"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button>
     <input type="range" id="bgmVol" min="0" max="100" value="45" aria-label="音量" />
   </div>
   <audio id="bgmAudio" loop preload="none"></audio>
 
   <script>
-/* ============================================================================
- *  Totrfr电竞平台 · 多店陪玩系统
- *  五端：商家用户系统 / 打手系统 / 商家管理后台 / 顾客系统 / 超级管理后台
- *  线上：Cloudflare Pages Functions + D1   |   离线：内置演示数据层
- *  总开发：Totrfr
- * ========================================================================== */
 (function () {
   'use strict';
 
   var BRAND = 'Totrfr电竞平台';
   var DEV = 'Totrfr';
   var QQ = '加入QQ频道：#腾讯频道：pd51699318';
-  var STORAGE_LIMIT = 100 * 1024 * 1024; // 每个商家总存储 100MB（系统素材不计入）
-  var MAX_UPLOAD_DATA = 700 * 1024;      // 演示层大文件只记元数据，线上走 R2
+  var ICO = {
+    star: '<path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z"/>',
+    music: '<path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="17" r="3"/><circle cx="17" cy="15" r="3"/>',
+    play: '<path d="M8 5v14l11-7z"/>',
+    prev: '<path d="M6 5h2v14H6zM19 5v14L9 12z"/>',
+    next: '<path d="M16 5h2v14h-2zM5 5v14l10-7z"/>',
+    video: '<path d="M3 6h13v12H3zM16 10l5-3v10l-5-3z"/>',
+    image: '<path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="9" r="1.6"/>',
+    notice: '<path d="M4 10v4h3l7 5V5l-7 5H4zM17 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    mail: '<path d="M3 6h18v12H3zM3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    gear: '<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+    pay: '<path d="M3 7h18v11H3zM3 10h18M7 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    globe: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+    headset: '<path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a1 1 0 0 1-1-1zM20 13h-3v6h2a1 1 0 0 0 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    game: '<path d="M7 8h10a4 4 0 0 1 4 4l-1 5a2 2 0 0 1-3 1l-2-2H9l-2 2a2 2 0 0 1-3-1L3 12a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 12h3M9.5 10.5v3M16 11.5h.01M18 13.5h.01"/>',
+    clock: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    user: '<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    list: '<path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    bolt: '<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>',
+    cart: '<path d="M3 4h2l3 11h10l2-7H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+    edit: '<path d="M4 20h4L20 8l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    home: '<path d="M3 11l9-8 9 8v9H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    lock: '<path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    alert: '<path d="M12 3L2 21h20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5M12 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    check: '<path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    heart: '<path d="M12 20s-8-5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5-8 10-8 10z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+    close: '<path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+    refresh: '<path d="M20 12a8 8 0 1 1-2-5.3M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  function ico(n) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + (ICO[n] || ICO.star) + '</svg>'; }
+
+  var STORAGE_LIMIT = 100 * 1024 * 1024;
+  var MAX_UPLOAD_DATA = 700 * 1024;
 
   var THEMES = [
-    [1, '苍蓝异瞳'], [2, '窗畔暖阳'], [3, '紫眸契约'], [4, '夜巡猫影'],
+    [1, '苍蓝异瞳'], [2, '窗畔暖阳'], [3, '紫眸契约'], [4, '夜巡星影'],
     [5, '粉团出击'], [6, '魔女小憩'], [7, '白翼誓约'], [8, '绿窗微风'],
     [9, '蓝帽少女'], [10, '手稿与她'], [11, '星夜背包'], [12, '夕照长发'],
     [13, '蓝裙轻舞'], [14, '晴空侧颜'], [15, '灰发剪影'], [16, '呆毛应援'],
@@ -883,7 +895,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
   function money0(n) { return '¥ ' + Number(n || 0).toFixed(0); }
   function badge(s) { var x = STATUS[s] || ['gray', s]; return '<span class="badge ' + x[0] + '">' + x[1] + '</span>'; }
   function appBadge(s) { var x = APP_STATUS[s] || ['gray', s]; return '<span class="badge ' + x[0] + '">' + x[1] + '</span>'; }
-  function stars(n) { var k = Math.max(0, Math.min(5, Math.round(n || 0))); return '★★★★★'.slice(0, k) + '☆☆☆☆☆'.slice(0, 5 - k); }
+  function stars(n) { var k = Math.max(0, Math.min(5, Math.round(n || 0))); return ''.slice(0, k) + ''.slice(0, 5 - k); }
   function themeName(id) { return (THEMES.find(function (t) { return String(t[0]) === String(id); }) || [0, '主题插画'])[1]; }
   function audioName(f) {
     if (!f) return '未设置';
@@ -903,7 +915,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
   function validDomain(s) { return /^(?=.{4,120}$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(String(s || '').trim()); }
 
   var prefs = { theme: '3', bgmIdx: 0, vol: 45 };
-  try { Object.assign(prefs, JSON.parse(lsGet(PREFS_KEY) || '{}')); } catch (e) { /* ignore */ }
+  try { Object.assign(prefs, JSON.parse(lsGet(PREFS_KEY) || '{}')); } catch (e) {  }
   function savePrefs() { lsSet(PREFS_KEY, JSON.stringify(prefs)); }
 
   var S = {
@@ -912,12 +924,11 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     clientRole: 'boss', playerStaffId: 0, activeSite: null, publicSite: null,
   };
 
-  // ================================================================ 演示数据
   function seedStaff(sid, n) {
     var pool = [
       ['小鸟游', '无畏契约', '辐能战魂', '10', '14', 68, '声音好听,耐心教学,不压力', '前职业青训，上分稳、会报点，输了陪你复盘。'],
       ['白洲', '英雄联盟', '最强王者', '2', '8', 55, '辅助专精,心态超好', '软辅硬辅都能玩，逆风也不摆烂。'],
-      ['猫猫', '王者荣耀', '荣耀王者', '5', '19', 48, '全能补位,话痨', '五个位置都能补，边打边聊。'],
+      ['星野', '王者荣耀', '荣耀王者', '5', '19', 48, '全能补位,话痨', '五个位置都能补，边打边聊。'],
       ['星野', '无畏契约', '不朽三', '4', '1', 88, '残局大师,复盘党', '点单附赠赛后复盘。'],
     ];
     return pool.slice(0, n || 4).map(function (p, i) {
@@ -941,7 +952,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     opts = opts || {};
     return Object.assign({
       id: opts.id || 1, owner_id: ownerId, slug: opts.slug || (slugify(name) + '-' + uid().slice(-4)),
-      name: name, tagline: '专业游戏护航陪玩 ✦', custom_domain: '',
+      name: name, tagline: '专业游戏护航陪玩 ', custom_domain: '',
       template: 'star', bg_image: '3', bg_video: 0, bg_video_url: '',
       bgm_track: 'bgm-1.mp3', bgm_enabled: 1, bgm_volume: 45,
       announcement_enabled: 1,
@@ -958,7 +969,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     ];
     var s1 = makeSite(2, 'ACE电竞 · 旗舰店', { id: 1, slug: 'ace-esports', template: 'star', bg_image: '3', bgm_track: 'bgm-2.mp3', views: 328 });
     var s2 = makeSite(2, '苍穹陪玩社', { id: 2, slug: 'sky-club', template: 'apple', bg_image: '2', bg_video: 1, bgm_track: 'track-3.mp3', views: 176 });
-    var s3 = makeSite(3, '猫猫陪玩屋', { id: 3, slug: 'cat-house', template: 'pinkblue', bg_image: '19', bgm_track: 'bgm-5.mp3', views: 512 });
+    var s3 = makeSite(3, '星屿陪玩屋', { id: 3, slug: 'cat-house', template: 'pinkblue', bg_image: '19', bgm_track: 'bgm-5.mp3', views: 512 });
     var sites = [s1, s2, s3];
     var staff = [].concat(seedStaff(1, 4), seedStaff(2, 3), seedStaff(3, 4));
     var services = [].concat(seedServices(1), seedServices(2), seedServices(3));
@@ -969,9 +980,9 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     ];
     var orders = [
       { id: 1, site_id: 1, order_no: 'TF20261208001', customer_id: 2, customer_name: '阿泽', contact: '微信 aze_77', staff_id: 101, staff_name: '小鸟游', service_name: '甜蜜陪玩 · 按小时', unit: '小时', quantity: 2, unit_price: 68, total: 136, note: '我玩哨位', status: 'completed', rating: 5, comment: '报点超清楚！', created_at: '2026-12-08 20:10' },
-      { id: 2, site_id: 1, order_no: 'TF20261210002', customer_id: 1, customer_name: '用户8025', contact: 'QQ 4834_1', staff_id: 103, staff_name: '猫猫', service_name: '娱乐匹配局', unit: '局', quantity: 1, unit_price: 48, total: 48, note: '随便玩', status: 'pending', rating: 0, comment: '', created_at: '2026-12-10 19:30' },
+      { id: 2, site_id: 1, order_no: 'TF20261210002', customer_id: 1, customer_name: '用户8025', contact: 'QQ 4834_1', staff_id: 103, staff_name: '星野', service_name: '娱乐匹配局', unit: '局', quantity: 1, unit_price: 48, total: 48, note: '随便玩', status: 'pending', rating: 0, comment: '', created_at: '2026-12-10 19:30' },
       { id: 3, site_id: 2, order_no: 'TF20261211003', customer_id: 2, customer_name: '阿泽', contact: '微信 aze_77', staff_id: 201, staff_name: '小鸟游', service_name: '排位上分 · 单局', unit: '局', quantity: 3, unit_price: 68, total: 204, note: '想练决斗', status: 'accepted', rating: 0, comment: '', created_at: '2026-12-11 14:02' },
-      { id: 4, site_id: 3, order_no: 'TF20261207004', customer_id: 3, customer_name: '布丁', contact: 'QQ 556677', staff_id: 303, staff_name: '猫猫', service_name: '甜蜜陪玩 · 按小时', unit: '小时', quantity: 1, unit_price: 48, total: 48, note: '要喵一声', status: 'completed', rating: 5, comment: '真的喵了哈哈', created_at: '2026-12-07 15:20' },
+      { id: 4, site_id: 3, order_no: 'TF20261207004', customer_id: 3, customer_name: '布丁', contact: 'QQ 556677', staff_id: 303, staff_name: '星野', service_name: '甜蜜陪玩 · 按小时', unit: '小时', quantity: 1, unit_price: 48, total: 48, note: '配合默契', status: 'completed', rating: 5, comment: '体验很好', created_at: '2026-12-07 15:20' },
     ];
     return {
       accounts: accounts, sessions: {}, cust_sessions: {},
@@ -988,13 +999,13 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       ],
       notices: [
         { id: 1, title: 'Totrfr电竞平台 开放商家入驻', content: '提交开站申请 → 超级管理员审核通过 → 即可拥有自己的独立陪玩站。', created_at: '2026-12-01 10:00' },
-        { id: 2, title: '每个商家总存储 100MB', content: '自己上传的图片 / 音乐 / 视频计入配额，系统内置 24 张插画、15 首 BGM 与猫猫视频不占额度，可随时清理。', created_at: '2026-12-03 10:00' },
+        { id: 2, title: '每个商家总存储 100MB', content: '自己上传的图片 / 音乐 / 视频计入配额，系统内置 24 张插画、15 首 BGM 与动态视频不占额度，可随时清理。', created_at: '2026-12-03 10:00' },
       ],
       seq: { accounts: 4, applications: 2, sites: 4, staff: 400, services: 400, customers: 4, orders: 5, complaints: 2, uploads: 3, notices: 3 },
     };
   }
   function loadDB() {
-    try { var raw = lsGet(DB_KEY); if (raw) return JSON.parse(raw); } catch (e) { /* ignore */ }
+    try { var raw = lsGet(DB_KEY); if (raw) return JSON.parse(raw); } catch (e) {  }
     var db = seed(); lsSet(DB_KEY, JSON.stringify(db)); return db;
   }
   function saveDB(db) { lsSet(DB_KEY, JSON.stringify(db)); }
@@ -1029,7 +1040,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     return s;
   }
 
-  // ================================================================ 演示 API
   function demoApi(method, path, data) {
     data = data || {};
     var db = loadDB(), sp = path.split('?'), seg = sp[0].split('/').filter(Boolean);
@@ -1040,7 +1050,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     var sup = function () { if (!me) return err('请先登录'); return me.role !== 'superadmin' ? err('需要超级管理员权限') : null; };
     var save = function () { saveDB(db); };
 
-    // ---------- 商家/超管认证
     if (seg[0] === 'auth') {
       if (seg[1] === 'register' && method === 'POST') {
         var un = String(data.username || '').trim().toLowerCase();
@@ -1076,7 +1085,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       }
     }
 
-    // ---------- 平台首页 / 关于
     if (seg[0] === 'platform' && method === 'GET') {
       return done({
         user: publicU(me), brand: BRAND, dev: DEV, qq: QQ, storage_limit: STORAGE_LIMIT,
@@ -1090,13 +1098,12 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       return done({
         images: THEMES.map(function (t) { return { id: t[0], name: t[1] }; }),
         audio: AUDIO.map(function (a) { return { file: a[0], name: a[1] }; }),
-        video: [{ file: VIDEO, name: '猫猫视频 · 系统素材，不占存储' }],
+        video: [{ file: VIDEO, name: '动态视频 · 系统素材，不占存储' }],
         templates: TEMPLATES.map(function (t) { return { key: t[0], name: t[1], bg: t[2] }; }),
         note: '系统内置素材不计入商家 100MB 配额',
       });
     }
 
-    // ---------- 开站申请（不是一键开通，必须超管审核）
     if (seg[0] === 'applications') {
       if (method === 'GET') {
         var g0 = login(); if (g0) return g0;
@@ -1121,7 +1128,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         db.applications.push(ap); save();
         return done({ application: ap }, 201);
       }
-      // 超管代商家添加申请
       if (method === 'POST' && seg[1] === 'super-add') {
         var g2 = sup(); if (g2) return g2;
         var acc = db.accounts.find(function (a) { return a.id === Number(data.account_id); });
@@ -1132,7 +1138,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
           template: 'star', bg_image: '3', created_at: now(), reviewed_at: '' };
         db.applications.push(ap2); save(); return done({ application: ap2 }, 201);
       }
-      // 审核：填写信息 + 通过 / 驳回
       if (method === 'PUT' && seg[1]) {
         var g3 = sup(); if (g3) return g3;
         var ap3 = db.applications.find(function (x) { return x.id === Number(seg[1]); });
@@ -1147,7 +1152,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
           var site = makeSite(ap3.account_id, ap3.project_name, {
             id: sid, slug: slugify(ap3.project_name) + '-' + uid().slice(-4),
             custom_domain: ap3.domain, template: ap3.template, bg_image: ap3.bg_image,
-            tagline: '欢迎来到 ' + ap3.project_name + ' ✦',
+            tagline: '欢迎来到 ' + ap3.project_name + ' ' + ico('star'),
           });
           db.sites.push(site);
           db.staff = db.staff.concat(seedStaff(sid, 4));
@@ -1159,7 +1164,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       }
     }
 
-    // ---------- 我的店铺
     if (seg[0] === 'sites') {
       if (method === 'GET' && !seg[1]) {
         var g4 = login(); if (g4) return g4;
@@ -1195,7 +1199,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         });
         save(); return done({});
       }
-      // 打手
       if (seg[2] === 'staff' && seg[3] === 'save' && method === 'POST') {
         var g8 = login(); if (g8) return g8;
         var s4 = owned(db, me, seg[1]); if (!s4) return err('无权操作', 404);
@@ -1210,7 +1213,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         db.staff = db.staff.filter(function (x) { return !(x.id === Number(seg[3]) && x.site_id === Number(seg[1])); });
         save(); return done({});
       }
-      // 商品
       if (seg[2] === 'services' && seg[3] === 'save' && method === 'POST') {
         var g10 = login(); if (g10) return g10;
         var s5 = owned(db, me, seg[1]); if (!s5) return err('无权操作', 404);
@@ -1225,14 +1227,12 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         db.services = db.services.filter(function (x) { return !(x.id === Number(seg[3]) && x.site_id === Number(seg[1])); });
         save(); return done({});
       }
-      // 订单状态
       if (seg[2] === 'orders' && seg[3] && method === 'PUT') {
         var g12 = login(); if (g12) return g12;
         var o = db.orders.find(function (x) { return x.id === Number(seg[3]) && x.site_id === Number(seg[1]); });
         if (o && STATUS[data.status]) o.status = data.status;
         save(); return done({});
       }
-      // 投诉处理
       if (seg[2] === 'complaints' && seg[3] && method === 'PUT') {
         var g13 = login(); if (g13) return g13;
         var cp = db.complaints.find(function (x) { return x.id === Number(seg[3]) && x.site_id === Number(seg[1]); });
@@ -1241,7 +1241,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       }
     }
 
-    // ---------- 商家上传 / 清理（计入 100MB）
     if (seg[0] === 'uploads') {
       if (method === 'GET') {
         var g14 = login(); if (g14) return g14;
@@ -1267,7 +1266,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       }
     }
 
-    // ---------- 公开店铺 + 顾客系统
     if (seg[0] === 's' && seg[1]) {
       var slug = decodeURIComponent(seg[1]);
       var ps = db.sites.find(function (x) { return x.slug === slug && x.status === 'online'; });
@@ -1285,7 +1283,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
           hall: db.orders.filter(function (o) { return o.site_id === ps.id && o.status === 'pending'; }),
         });
       }
-      // 顾客注册 / 登录 / 资料
       if (seg[2] === 'auth' && seg[3] === 'register' && method === 'POST') {
         var cu = String(data.username || '').trim().toLowerCase();
         if (!/^[a-z0-9_]{3,20}$/.test(cu)) return err('账号需为 3-20 位小写字母、数字或下划线');
@@ -1317,7 +1314,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         cust.balance = (cust.balance || 0) + amt; save();
         return done({ balance: cust.balance });
       }
-      // 顾客点单
       if (seg[2] === 'order' && method === 'POST') {
         if (!cust || cust.site_id !== ps.id) return err('请先登录后再点单', 401);
         var svc = db.services.find(function (x) { return x.id === Number(data.service_id) && x.site_id === ps.id; });
@@ -1333,7 +1329,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         db.orders.push(no); save();
         return done({ order_no: no.order_no, total: no.total }, 201);
       }
-      // 打手抢单（能看到顾客联系方式）
       if (seg[2] === 'grab' && method === 'POST') {
         var o2 = db.orders.find(function (x) { return x.id === Number(data.order_id) && x.site_id === ps.id; });
         if (!o2) return err('订单不存在', 404);
@@ -1343,7 +1338,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         o2.staff_id = stf2.id; o2.staff_name = stf2.name; o2.status = 'accepted'; save();
         return done({ order: o2 });
       }
-      // 投诉（商家 + 超管都能看）
       if (seg[2] === 'complaint' && method === 'POST') {
         if (!cust || cust.site_id !== ps.id) return err('请先登录', 401);
         var cp2 = { id: nid(db, 'complaints'), site_id: ps.id, customer_id: cust.id, customer_name: cust.nickname,
@@ -1353,7 +1347,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       }
     }
 
-    // ---------- 超级管理后台
     if (seg[0] === 'super') {
       var gs = sup(); if (gs) return gs;
       if (seg[1] === 'overview' && method === 'GET') {
@@ -1447,7 +1440,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     return j;
   }
 
-  // ================================================================ UI 基础
+  function setBgmState() { var e = $('#bgmState'); if (e) e.classList.toggle('on', !!S.bgmOn); }
   function toast(msg, type) {
     var el = document.createElement('div'); el.className = 'toast ' + (type || ''); el.textContent = msg;
     $('#toastWrap').appendChild(el);
@@ -1457,8 +1450,8 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     $('#modalRoot').className = 'modal-root' + (sheet ? ' sheet' : '');
     $('#modalBox').className = 'modal-box' + (wide ? ' wide' : '');
     $('#modalBox').innerHTML = sheet
-      ? '<div class="sheet-head"><h3>' + esc(title) + '</h3><button class="icon-btn" data-action="close-modal" aria-label="关闭">✕</button></div><div class="sheet-body">' + body + '</div>'
-      : '<div class="modal-head"><h3>' + esc(title) + '</h3><button class="icon-btn" data-action="close-modal" aria-label="关闭">✕</button></div>' +
+      ? '<div class="sheet-head"><h3>' + esc(title) + '</h3><button class="icon-btn" data-action="close-modal" aria-label="关闭">' + ico('close') + '</button></div><div class="sheet-body">' + body + '</div>'
+      : '<div class="modal-head"><h3>' + esc(title) + '</h3><button class="icon-btn" data-action="close-modal" aria-label="关闭">' + ico('close') + '</button></div>' +
         '<div class="modal-body">' + body + '</div>' + (foot ? '<div class="modal-foot">' + foot + '</div>' : '');
     $('#modalRoot').hidden = false;
   }
@@ -1483,7 +1476,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       btn.hidden = true; chip.hidden = false;
       chip.innerHTML = '<img src="' + img(S.me.avatar) + '" data-action="go" data-href="#/console" alt=""><b>' + esc(S.me.nickname) + '</b>' +
         (S.me.role === 'superadmin' ? '<span class="role">超管</span>' : '') +
-        '<button class="icon-btn" data-action="logout" title="退出登录" style="width:24px;height:24px;font-size:12px">⇥</button>';
+        '<button class="icon-btn" data-action="logout" title="退出登录" style="width:24px;height:24px;font-size:12px">' + ico('star') + '</button>';
       link.hidden = S.me.role !== 'superadmin';
     } else { btn.hidden = false; chip.hidden = true; chip.innerHTML = ''; link.hidden = true; }
   }
@@ -1511,15 +1504,14 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     return sys + mine;
   }
 
-  // ================================================================ 落地页
   async function renderHome() {
     setMode('landing'); setBg(null); mobileNav(null);
     var r = await api('GET', '/platform');
     S.me = r.user;
     $('#view').innerHTML =
       '<div class="landing fade-in">' +
-        '<div class="landing-brand"><div class="landing-logo">✦</div><div><h2>' + esc(BRAND) + '</h2>' +
-        '<p>多店陪玩系统 · ' + r.stats.templates + ' 套店铺前端 · ' + r.stats.sites + ' 家店已开通 · 总开发 ' + esc(DEV) + '</p></div></div>' +
+        '<div class="landing-brand"><div class="landing-logo">' + ico('star') + '</div><div><h2>' + esc(BRAND) + '</h2>' +
+        '<p>多店陪玩系统 · ' + r.stats.templates + ' 套店铺前端 · ' + r.stats.sites + ' 家店已开通</p></div></div>' +
         '<h1>每个商家<br><span class="g">一个自己的陪玩站</span></h1>' +
         '<p class="lead">一个主域名开多家店，每家一条独立链接，商家也可以绑自己的域名。<br>' +
         '前台 ' + r.stats.templates + ' 套模板、打手端身份切换，后台点一下就能换；商品、订单、打手、投诉各店分开管。<br>' +
@@ -1534,22 +1526,21 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         '<div class="tpl-chips">' + TEMPLATES.map(function (t) { return '<span class="tpl-chip">' + esc(t[1]) + '</span>'; }).join('') + '</div>' +
         '<p style="margin-top:12px">系统素材：24 张插画 · ' + r.stats.audio + ' 首 BGM · 1 段视频背景，全部由平台提供，不计入商家 100MB 配额。</p></div>' +
         '<div class="landing-foot">' +
-          '<div><b>✦ 关于我们</b><small>总开发：' + esc(DEV) + '。' + esc(BRAND) + ' 面向商家提供多店陪玩系统。</small></div>' +
-          '<div><b>📮 联系我们</b><small>' + esc(QQ) + '<br>问题反馈、开通咨询都可在此联系。</small></div>' +
-          '<div><b>📢 平台公告</b><small>' + (r.notices[0] ? esc(r.notices[0].title) : '暂无公告') + '<br><a class="link-more" href="#/about">了解更多 →</a></small></div>' +
+          '<div><b>' + ico('star') + ' 关于我们</b><small>面向商家提供多店陪玩系统。</small></div>' +
+          '<div><b>' + ico('mail') + ' 联系我们</b><small>' + esc(QQ) + '</small></div>' +
+          '<div><b>' + ico('notice') + ' 平台公告</b><small>' + (r.notices[0] ? esc(r.notices[0].title) : '暂无公告') + '</small></div>' +
         '</div></div>';
   }
 
-  // ================================================================ 关于我们
   function renderAbout() {
     setMode(''); setBg(null); mobileNav(null);
     var r = { stats: {} };
     $('#view').innerHTML =
       '<div class="section-head" style="margin-top:0"><h2>关于我们<span class="en">ABOUT ' + esc(BRAND) + '</span></h2></div>' +
       '<div class="about-grid">' +
-        '<div><b>✦ 总开发</b><small>' + esc(DEV) + '<br>系统的整体设计、前端、后端与部署方案由 ' + esc(DEV) + ' 完成。</small></div>' +
-        '<div><b>📮 联系我们</b><small>' + esc(QQ) + '<br>开通咨询 / 问题反馈 / 功能建议都可以来频道找 ' + esc(DEV) + '。</small></div>' +
-        '<div><b>🛠 系统组成</b><small>商家用户系统 · 打手系统 · 商家管理后台 · 顾客系统 · 超级管理后台，五端一体。</small></div>' +
+        '<div><b>' + ico('star') + ' 总开发</b><small>' + esc(DEV) + '<br>系统的整体设计、前端、后端与部署方案由 ' + esc(DEV) + ' 完成。</small></div>' +
+        '<div><b>' + ico('mail') + ' 联系我们</b><small>' + esc(QQ) + '<br>开通咨询 / 问题反馈 / 功能建议都可以来频道找 ' + esc(DEV) + '。</small></div>' +
+        '<div><b>' + ico('gear') + ' 系统组成</b><small>商家用户系统 · 打手系统 · 商家管理后台 · 顾客系统 · 超级管理后台，五端一体。</small></div>' +
       '</div>' +
       '<section class="section"><div class="panel panel-pad"><h3 style="margin:0 0 10px">平台公告</h3>' +
       '<div id="aboutNotices"><div class="empty">加载中…</div></div></div></section>';
@@ -1560,7 +1551,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     }).catch(function () { });
   }
 
-  // ================================================================ 系统素材
   async function renderAssets() {
     setMode(''); setBg(null); mobileNav(null);
     var r = await api('GET', '/assets');
@@ -1576,15 +1566,14 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       }).join('') + '</div></section>' +
       '<section class="section"><div class="section-head"><h2>插画<span class="en">IMAGES</span></h2></div><div class="panel panel-pad">' +
       '<div class="asset-strip">' + THEMES.map(function (t) { return '<img src="' + img(t[0]) + '" alt="' + esc(t[1]) + '" loading="lazy">'; }).join('') + '</div></div></section>' +
-      '<section class="section"><div class="grid grid-2"><div class="panel panel-pad"><h3 style="margin:0 0 12px">♪ 音频（' + r.audio.length + ' 首）</h3>' +
+      '<section class="section"><div class="grid grid-2"><div class="panel panel-pad"><h3 style="margin:0 0 12px">' + ico('music') + ' 音频（' + r.audio.length + ' 首）</h3>' +
       '<div class="audio-list">' + AUDIO.map(function (a) {
-        return '<div class="audio-item" data-action="preview-audio" data-file="' + a[0] + '"><span class="ai-ic">▶</span><div class="ai-tx"><b>' + esc(a[1]) + '</b><small>' + esc(a[0]) + '</small></div></div>';
+        return '<div class="audio-item" data-action="preview-audio" data-file="' + a[0] + '"><span class="ai-ic">' + ico('play') + '</span><div class="ai-tx"><b>' + esc(a[1]) + '</b><small>' + esc(a[0]) + '</small></div></div>';
       }).join('') + '</div></div>' +
-      '<div class="panel panel-pad"><h3 style="margin:0 0 12px">🎬 视频背景</h3>' +
+      '<div class="panel panel-pad"><h3 style="margin:0 0 12px">' + ico('video') + ' 视频背景</h3>' +
       '<video class="cat-video" src="' + VIDEO + '" poster="' + IMG_FULL['3'] + '" controls autoplay loop muted playsinline style="max-height:230px"></video></div></div></section>';
   }
 
-  // ================================================================ 开站申请
   function renderApply() {
     setMode(''); setBg(null); mobileNav(null);
     if (!S.me) { location.hash = '#/login'; return; }
@@ -1596,10 +1585,10 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       '<div class="field"><label>专属域名</label><input class="input" name="domain" required placeholder="shop.example.com"><span class="hint">填你想绑定的域名，超管审核时会写入店铺配置</span></div>' +
       '<div class="field full"><label>联系邮箱（必须正规格式）</label><input class="input" name="email" required value="' + esc(S.me.email || '') + '" placeholder="name@example.com"></div>' +
       '<div class="field full"><label>申请说明</label><textarea class="textarea" name="note" placeholder="简单描述你的店铺与经营内容"></textarea></div>' +
-      '</div><button class="btn" type="submit" style="width:100%">提交开通申请 ✦</button></form></div>' +
+      '</div><button class="btn" type="submit" style="width:100%">提交开通申请 ' + ico('star') + '</button></form></div>' +
       '<div><div class="panel panel-pad"><h3 style="margin:0 0 10px">开通流程</h3>' +
       '<p class="muted tiny" style="line-height:2.1">① 你填写项目名、专属域名、正规邮箱并提交申请<br>② 超级管理员在后台查看申请，填写对应信息（正式域名 / 模板 / 备注）<br>③ 管理员点击「通过」后，店铺才会生成<br>④ 你回到「我的店铺」就能看到并进入自己的管理后台<br>⑤ 被驳回可查看原因后重新提交</p></div>' +
-      '<div class="apply-note" style="margin-top:14px">每个商家总存储 100MB，无论开通多少家店都共用这个额度；自己上传的图片 / 音乐 / 视频计入额度，系统内置 24 张插画、15 首 BGM、猫猫视频不计入。</div>' +
+      '<div class="apply-note" style="margin-top:14px">每个商家总存储 100MB，无论开通多少家店都共用这个额度；自己上传的图片 / 音乐 / 视频计入额度，系统内置 24 张插画、15 首 BGM、动态视频不计入。</div>' +
       '<div class="panel panel-pad" style="margin-top:14px"><h3 style="margin:0 0 8px">我的申请</h3><div id="myApps">加载中…</div></div></div></div>';
     refreshMyApps();
   }
@@ -1614,7 +1603,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     }).catch(function () { });
   }
 
-  // ================================================================ 我的店铺 / 控制台
   async function renderConsole() {
     setMode(''); setBg(null); mobileNav(null);
     if (!S.me) { location.hash = '#/login'; return; }
@@ -1628,7 +1616,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       '<div class="panel panel-pad" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:9px">' +
       '<b>总存储（所有店铺共用）</b><span class="storage-num"><b class="grad-text">' + fmtSize(used) + '</b> / 100 MB · ' + pct + '%</span></div>' +
       '<div class="storage-bar"><i style="width:' + Math.max(1, pct) + '%"></i></div>' +
-      '<p class="tiny dim" style="margin:10px 0 0">系统内置 24 张插画 / 15 首 BGM / 猫猫视频 <b>不计入</b>。自己上传的图片、音乐、视频才占额度，可随时清理释放。</p></div>' +
+      '<p class="tiny dim" style="margin:10px 0 0">系统内置 24 张插画 / 15 首 BGM / 动态视频 <b>不计入</b>。自己上传的图片、音乐、视频才占额度，可随时清理释放。</p></div>' +
       (apps.applications.filter(function (a) { return a.status === 'pending'; }).length
         ? '<div class="panel panel-pad" style="margin-bottom:16px"><span class="badge gold">审核中</span> 你有 ' +
           apps.applications.filter(function (a) { return a.status === 'pending'; }).length + ' 个开通申请等待超级管理员审核，通过后店铺会自动出现在这里。</div>' : '') +
@@ -1643,10 +1631,9 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
           '<div class="site-actions"><a class="btn btn-xs" href="#/s/' + esc(s.slug) + '">访问店铺</a>' +
           '<a class="btn btn-xs btn-ghost" href="#/site/' + s.id + '/edit">装扮设置</a>' +
           '<a class="btn btn-xs btn-soft" href="#/site/' + s.id + '/admin">管理后台</a></div></div></article>';
-      }).join('') : '<div class="panel empty" style="grid-column:1/-1"><span class="em">✦</span>还没有已开通的店铺<br><a class="link-more" href="#/apply">去提交开通申请 →</a></div>') + '</div>';
+      }).join('') : '<div class="panel empty" style="grid-column:1/-1"><span class="em">' + ico('star') + '</span>还没有已开通的店铺<br><a class="link-more" href="#/apply">去提交开通申请 →</a></div>') + '</div>';
   }
 
-  // ================================================================ 我的存储（上传/清理）
   async function renderUploads() {
     setMode(''); setBg(null); mobileNav(null);
     if (!S.me) { location.hash = '#/login'; return; }
@@ -1657,25 +1644,24 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       '<span class="sub"><b class="grad-text">' + fmtSize(used) + '</b> / 100 MB</span></div>' +
       '<div class="panel panel-pad" style="margin-bottom:16px"><div class="storage-bar"><i style="width:' + Math.max(1, pct) + '%"></i></div>' +
       '<p class="tiny dim" style="margin:10px 0 0">系统素材不占额度；下面只列出你自己上传的文件，删除后会立即释放空间。</p></div>' +
-      '<div class="grid grid-2"><div class="panel panel-pad"><h3 style="margin:0 0 12px">⬆ 上传自己的素材</h3>' +
+      '<div class="grid grid-2"><div class="panel panel-pad"><h3 style="margin:0 0 12px">' + ico('star') + ' 上传自己的素材</h3>' +
       '<form data-form="upload" id="uploadForm"><div class="field"><label>归属店铺</label><select class="select" name="site_id">' +
       (sitesR.sites.length ? sitesR.sites.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join('') : '<option value="0">（暂无店铺）</option>') + '</select></div>' +
       '<div class="field"><label>素材类型</label><select class="select" name="type"><option value="image">图片（店招 / 背景 / 头像）</option><option value="audio">音乐（BGM）</option><option value="video">视频（动态背景）</option></select></div>' +
       '<div class="file-drop"><input type="file" id="uploadFile" accept="image/*,audio/*,video/*" required><span class="tiny dim">单文件计入 100MB 总额度</span></div>' +
-      '<button class="btn btn-sm" type="submit" style="margin-top:14px;width:100%">上传并计入存储 ✦</button></form></div>' +
-      '<div class="panel panel-pad"><h3 style="margin:0 0 12px">🗂 我上传的文件（' + r.uploads.length + '）</h3>' +
+      '<button class="btn btn-sm" type="submit" style="margin-top:14px;width:100%">上传并计入存储 ' + ico('star') + '</button></form></div>' +
+      '<div class="panel panel-pad"><h3 style="margin:0 0 12px">' + ico('list') + ' 我上传的文件（' + r.uploads.length + '）</h3>' +
       (r.uploads.length ? r.uploads.map(function (u) {
         return '<div class="upload-item">' +
-          (u.type === 'image' && u.data ? '<img src="' + u.data + '" alt="">' : '<span class="ai-ic" style="width:44px;height:44px;border-radius:9px">' + (u.type === 'audio' ? '♪' : u.type === 'video' ? '🎬' : '🖼') + '</span>') +
+          (u.type === 'image' && u.data ? '<img src="' + u.data + '" alt="">' : '<span class="ai-ic" style="width:44px;height:44px;border-radius:9px">' + (u.type === 'audio' ? ico('music') : u.type === 'video' ? ico('video') : ico('image')) + '</span>') +
           '<div class="ui-b"><b>' + esc(u.name) + '</b><small>' + fmtSize(u.size) + ' · ' + esc(fmt(u.created_at)) + ' · ' + esc(u.type) + '</small></div>' +
           '<button class="btn btn-xs btn-danger" data-action="del-upload" data-id="' + u.id + '">清理</button></div>';
       }).join('') : '<div class="empty">还没有上传文件</div>') + '</div></div>';
   }
 
-  // ================================================================ 店铺编辑器
   function editorShell(site, tab, content) {
-    var tabs = [['base', '⚙ 基本信息'], ['template', '🎨 模板切换'], ['media', '🖼 素材 / 音视频'],
-      ['notice', '📢 公告开关'], ['pay', '💰 易支付'], ['domain', '🌐 域名绑定']];
+    var tabs = [['base', ' 基本信息'], ['template', ' 模板切换'], ['media', ' 素材 / 音视频'],
+      ['notice', ' 公告开关'], ['pay', ' 易支付'], ['domain', ' 域名绑定']];
     return '<div class="section-head" style="margin-top:0"><h2>' + esc(site.name) + '<span class="en">SHOP EDITOR · 商家自己的装扮后台</span></h2>' +
       '<div class="btn-row"><a class="btn btn-sm btn-ghost" href="#/console">← 我的店铺</a><a class="btn btn-sm" href="#/s/' + esc(site.slug) + '">访问店铺 ↗</a></div></div>' +
       '<div class="editor-shell"><div class="editor-side panel">' + tabs.map(function (t) {
@@ -1709,34 +1695,34 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       var uploads = r.uploads || [];
       var vidOn = site.bg_video === 1 || site.bg_video === '1';
       var bgmOn = site.bgm_enabled === 1 || site.bgm_enabled === '1';
-      html = '<div class="panel panel-pad"><h3 style="margin:0 0 12px">🖼 背景插画（系统素材，不占存储）</h3>' +
+      html = '<div class="panel panel-pad"><h3 style="margin:0 0 12px">' + ico('image') + ' 背景插画（系统素材，不占存储）</h3>' +
         '<div class="picker-grid">' + THEMES.map(function (t) {
           return '<button data-action="set-site-image" data-site="' + site.id + '" data-id="' + t[0] + '" title="' + esc(t[1]) + '" class="' + (String(site.bg_image) === String(t[0]) ? 'active' : '') + '"><img src="' + img(t[0]) + '" alt="' + esc(t[1]) + '" loading="lazy"></button>';
         }).join('') + '</div></div>' +
-        '<div class="panel panel-pad" style="margin-top:16px"><h3 style="margin:0 0 14px">♪ 背景音乐</h3>' +
+        '<div class="panel panel-pad" style="margin-top:16px"><h3 style="margin:0 0 14px">' + ico('music') + ' 背景音乐</h3>' +
         '<div class="switch-row"><div><b>BGM 自动播放</b><small>顾客打开店铺时播放所选曲目</small></div>' +
         '<button class="switch ' + (bgmOn ? 'on' : '') + '" data-action="toggle-site-bgm" data-site="' + site.id + '" data-on="' + (bgmOn ? 1 : 0) + '"></button></div>' +
         '<div class="field"><label>曲目（系统 15 首不占存储 / 我上传的计入存储）</label><select class="select" data-action="site-bgm-select" data-site="' + site.id + '">' + audioOptions(site.bgm_track, uploads) + '</select></div>' +
         '<div class="field"><label>音量 <span class="dim">' + (site.bgm_volume || 45) + '%</span></label><input type="range" min="0" max="100" value="' + (site.bgm_volume || 45) + '" data-action="site-volume" data-site="' + site.id + '" style="width:100%;accent-color:var(--violet)"></div>' +
         '<a class="btn btn-sm btn-soft" href="#/uploads">＋ 上传我自己的音乐</a></div>' +
-        '<div class="panel panel-pad" style="margin-top:16px"><h3 style="margin:0 0 14px">🎬 视频背景（已接入 ✅）</h3>' +
+        '<div class="panel panel-pad" style="margin-top:16px"><h3 style="margin:0 0 14px">' + ico('video') + ' 视频背景</h3>' +
         '<div class="switch-row"><div><b>启用动态视频背景</b><small>全屏循环、静音播放，叠柔白保证文字可读</small></div>' +
         '<button class="switch ' + (vidOn ? 'on' : '') + '" data-action="toggle-site-video" data-site="' + site.id + '" data-on="' + (vidOn ? 1 : 0) + '"></button></div>' +
         '<video class="cat-video" src="' + VIDEO + '" poster="' + IMG_FULL['3'] + '" controls autoplay loop muted playsinline style="max-height:190px"></video>' +
-        '<div class="field" style="margin-top:14px"><label>自定义视频 URL / 已上传视频 ID（留空用系统猫猫视频）</label>' +
+        '<div class="field" style="margin-top:14px"><label>自定义视频 URL / 已上传视频 ID（留空用系统视频）</label>' +
         '<input class="input" id="customVideoUrl" placeholder="https://.../bg.mp4 或 upload:3" value="' + esc(site.bg_video_url || '') + '"></div>' +
         '<button class="btn btn-sm" data-action="save-video-url" data-site="' + site.id + '">保存视频设置</button>' +
-        '<p class="tiny dim" style="margin:10px 0 0">系统猫猫视频不占 100MB；自己上传的视频计入商家存储，可在「我的存储」清理。</p></div>';
+        '<p class="tiny dim" style="margin:10px 0 0">系统视频不占 100MB；自己上传的视频计入商家存储，可在「我的存储」清理。</p></div>';
     } else if (tab === 'notice') {
       var nOn = site.announcement_enabled === 1 || site.announcement_enabled === '1';
-      html = '<div class="panel panel-pad"><h3 style="margin:0 0 14px">📢 店铺公告</h3>' +
+      html = '<div class="panel panel-pad"><h3 style="margin:0 0 14px">' + ico('notice') + ' 店铺公告</h3>' +
         '<div class="switch-row"><div><b>开启公告</b><small>关闭后顾客端不再显示公告模块</small></div>' +
         '<button class="switch ' + (nOn ? 'on' : '') + '" data-action="toggle-notice" data-site="' + site.id + '" data-on="' + (nOn ? 1 : 0) + '"></button></div>' +
         '<form data-form="notice-text"><div class="field"><label>公告内容</label><textarea class="textarea" name="announcement_text" style="min-height:110px">' + esc(site.announcement_text) + '</textarea></div>' +
         '<button class="btn btn-sm" type="submit">保存公告</button></form></div>';
     } else if (tab === 'pay') {
       var pOn = site.pay_enabled === 1 || site.pay_enabled === '1';
-      html = '<div class="panel panel-pad"><h3 style="margin:0 0 14px">💰 易支付接口（商家自配收款）</h3>' +
+      html = '<div class="panel panel-pad"><h3 style="margin:0 0 14px">' + ico('pay') + ' 易支付接口（商家自配收款）</h3>' +
         '<div class="switch-row"><div><b>启用易支付</b><small>启用后顾客「去充值」走你自己的收款通道</small></div>' +
         '<button class="switch ' + (pOn ? 'on' : '') + '" data-action="toggle-pay" data-site="' + site.id + '" data-on="' + (pOn ? 1 : 0) + '"></button></div>' +
         '<form data-form="pay" class="apply-grid">' +
@@ -1744,22 +1730,21 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         '<div class="field"><label>商户 ID（PID）</label><input class="input" name="pay_pid" value="' + esc(site.pay_pid) + '"></div>' +
         '<div class="field"><label>商户密钥（KEY）</label><input class="input" name="pay_key" value="' + esc(site.pay_key) + '" type="password"></div>' +
         '<div class="full"><button class="btn btn-sm" type="submit">保存支付配置</button></div></form>' +
-        '<div class="apply-note" style="margin-top:14px">演示环境只保存配置，不发起真实扣款；部署上线后按你使用的易支付程序对接「提交订单 / 异步回调 / 余额入账」三处即可。（总开发 ' + esc(DEV) + '）</div></div>';
+        '<div class="apply-note" style="margin-top:14px">配置保存后按你使用的易支付程序对接「提交订单 / 异步回调 / 余额入账」三处即可。</div></div>';
     } else {
-      html = '<div class="panel panel-pad"><h3 style="margin:0 0 12px">🌐 域名与链接</h3>' +
+      html = '<div class="panel panel-pad"><h3 style="margin:0 0 12px">' + ico('globe') + ' 域名与链接</h3>' +
         '<form data-form="domain"><div class="field"><label>绑定的专属域名</label><input class="input" name="custom_domain" value="' + esc(site.custom_domain) + '" placeholder="shop.example.com"></div>' +
         '<div class="field"><label>平台独立链接（自动生成）</label><input class="input" value="#/s/' + esc(site.slug) + '" disabled></div>' +
         '<button class="btn btn-sm" type="submit">保存域名</button></form>' +
-        '<div class="apply-note" style="margin-top:14px">域名在开通申请时由超级管理员审核并写入；正式解析到 Cloudflare Pages 自定义域后即可用自己的域名访问。</div></div>';
+        '<div class="apply-note" style="margin-top:14px">域名在开通申请时由超级管理员审核并写入；正式解析到自定义域名后即可用自己的域名访问。</div></div>';
     }
     $('#view').innerHTML = editorShell(site, tab, html);
   }
 
-  // ================================================================ 商家管理后台
   function adminShell(site, tab, content) {
-    var tabs = [['overview', '📊 概览'], ['orders', '📦 订单查看'], ['services', '🧾 商品管理'],
-      ['staff', '🎮 打手管理'], ['hall', '⚡ 抢单大厅'], ['complaints', '📮 投诉'],
-      ['customers', '👤 顾客'], ['notice', '📢 公告']];
+    var tabs = [['overview', ' 概览'], ['orders', ' 订单查看'], ['services', ' 商品管理'],
+      ['staff', ' 打手管理'], ['hall', ' 抢单大厅'], ['complaints', ' 投诉'],
+      ['customers', ' 顾客'], ['notice', ' 公告']];
     return '<div class="section-head" style="margin-top:0"><h2>' + esc(site.name) + ' · 管理后台<span class="en">SHOP ADMIN · 只有本店商家与超管可进</span></h2>' +
       '<div class="btn-row"><a class="btn btn-sm btn-ghost" href="#/site/' + site.id + '/edit">装扮设置</a><a class="btn btn-sm" href="#/s/' + esc(site.slug) + '">访问店铺 ↗</a></div></div>' +
       '<div class="admin-shell"><div class="admin-side panel">' + tabs.map(function (t) {
@@ -1805,7 +1790,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         }).join('') + '</tbody></table></div></div>';
     } else if (tab === 'hall') {
       var hall = r.orders.filter(function (o) { return o.status === 'pending'; });
-      html = '<div class="panel panel-pad"><div class="section-head" style="margin:0 0 12px"><h2 style="font-size:17px">⚡ 抢单大厅</h2><span class="sub">待接单 ' + hall.length + ' 条 · 打手可看到顾客联系方式</span></div>' +
+      html = '<div class="panel panel-pad"><div class="section-head" style="margin:0 0 12px"><h2 style="font-size:17px">' + ico('bolt') + ' 抢单大厅</h2><span class="sub">待接单 ' + hall.length + ' 条 · 打手可看到顾客联系方式</span></div>' +
         (hall.length ? hall.map(function (o) {
           return '<div class="order-card"><div class="ob"><b>' + esc(o.service_name) + '</b> ' + badge(o.status) +
             '<p>' + esc(o.customer_name) + ' · 联系方式：<b class="grad-text">' + esc(o.contact || '顾客未填写') + '</b> · ' + o.quantity + ' ' + esc(o.unit) + '</p>' +
@@ -1848,7 +1833,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         '</div>' : (o.rating ? '<span class="stars">' + stars(o.rating) + '</span>' : '')) + '</div></div>';
   }
 
-  // ================================================================ 顾客端（粉紫）
   async function renderPublic(slug, tab) {
     setMode('client'); mobileNav(null);
     var r = await api('GET', '/s/' + encodeURIComponent(slug));
@@ -1856,7 +1840,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     S.customer = r.customer;
     S.clientTab = (tab || 'home') === 'me' ? 'profile' : (tab || 'home');
     setBg(site);
-    // 站点 BGM：系统曲目或商家上传
     var track = site.bgm_track || 'bgm-1.mp3';
     if (track.indexOf('upload:') === 0) {
       var up = (r.uploads || []).find(function (u) { return 'upload:' + u.id === track; });
@@ -1866,33 +1849,32 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     if (audio) audio.volume = (site.bgm_volume || 45) / 100;
     if (site.bgm_enabled) {
       $('#musicBar').hidden = false;
-      $('#bgmState').textContent = '本店 BGM · ' + audioName(track);
-      audio.play().then(function () { S.bgmOn = true; $('#bgmState').textContent = '播放中 · ' + audioName(track); }).catch(function () { S.bgmOn = false; });
+      setBgmState();
+      audio.play().then(function () { S.bgmOn = true; setBgmState(); }).catch(function () { S.bgmOn = false; });
     } else { $('#musicBar').hidden = true; if (audio) audio.pause(); }
 
     var c = r.customer;
-    var navItems = [['home', '⌨', '点单'], ['orders', '◷', '订单'], ['service', '🎧', '客服'], ['me', '♙', '我的']];
+    var navItems = [['home', ico('game'), '点单'], ['orders', ico('clock'), '订单'], ['service', ico('headset'), '客服'], ['me', ico('user'), '我的']];
     mobileNav(navItems, S.clientRole === 'player' ? 'hall' : (S.clientTab === 'home' ? 'home' : S.clientTab === 'orders' ? 'orders' : S.clientTab === 'me' || S.clientTab === 'profile' || S.clientTab === 'complaint' ? 'me' : 'home'));
 
     var head =
-      '<div class="client-head"><b>✦ ' + esc(site.name) + ' · 专业游戏护航陪玩</b><button class="icon-btn" data-action="reload" aria-label="刷新">⟳</button></div>' +
-      '<div class="client-tools"><button class="ctool" data-action="bgm-toggle">▶ 播放</button>' +
-      '<button class="ctool" data-action="bgm-next">⏭ 切歌</button>' +
-      '<button class="ctool" data-action="client-tab" data-tab="me">⚙ 设置</button></div>' +
+      '<div class="client-head"><b>' + ico('star') + ' ' + esc(site.name) + ' · 专业游戏护航陪玩</b><button class="icon-btn" data-action="reload" aria-label="刷新">' + ico('refresh') + '</button></div>' +
+      '<div class="client-tools"><button class="ctool" data-action="bgm-toggle">' + ico('play') + ' 播放</button>' +
+      '<button class="ctool" data-action="bgm-next">' + ico('next') + ' 切歌</button>' +
+      '<button class="ctool" data-action="client-tab" data-tab="me">' + ico('gear') + ' 设置</button></div>' +
       '<div class="client-hero">' +
       (site.bg_video ? '<video src="' + resolveVideo(site.bg_video_url) + '" poster="' + (IMG_FULL[String(site.bg_image || 3)] || IMG_FULL['3']) + '" muted loop autoplay playsinline></video>' : '<img src="' + img(site.bg_image, 'full') + '" alt="">') +
       '<div class="ch-in">' +
         (c && c.avatar ? '<img class="ch-avatar" src="' + c.avatar + '" alt="">' : '<img class="ch-avatar" src="' + img(5) + '" alt="">') +
         '<div><div class="ch-name">' + esc(c ? c.nickname : '未登录') + '<span class="ch-lv">Lv1</span></div>' +
         '<span class="ch-id">用户ID: ' + esc(c ? c.username : '请先登录') + '</span></div>' +
-        '<button class="ch-role" data-action="switch-role">' + (S.clientRole === 'boss' ? '老板 ⇄' : '大神 ⇄') + '</button>' +
+        '<button class="ch-role" data-action="switch-role">' + (S.clientRole === 'boss' ? '老板 ' : '大神 ') + '</button>' +
       '</div></div>';
 
     var body = '';
     if (S.clientRole === 'player') {
-      // 打手端：抢单大厅
       var hall = r.hall || [];
-      body = '<div class="csection"><div class="csection-head"><h3>⚡ 抢单大厅</h3><span class="badge violet">我是大神</span></div>' +
+      body = '<div class="csection"><div class="csection-head"><h3>' + ico('bolt') + ' 抢单大厅</h3><span class="badge violet">我是大神</span></div>' +
         '<p class="tiny dim" style="margin:0 0 12px">以打手身份接单，接单后可以直接看到顾客填写的联系方式。</p>' +
         '<div class="field"><label>当前打手身份</label><select class="select" id="playerStaff">' +
         (r.staff.length ? r.staff.map(function (s) { return '<option value="' + s.id + '" ' + (S.playerStaffId === s.id ? 'selected' : '') + '>' + esc(s.name) + ' · ' + esc(s.rank) + '</option>'; }).join('') : '<option value="0">暂无打手</option>') + '</select></div>' +
@@ -1910,7 +1892,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         '<button class="btn-dark" data-action="recharge">去充值</button></div></div>' +
         '<div class="csection"><div class="csection-head"><h3>我的订单</h3><a href="#" data-action="client-tab" data-tab="orders">全部 ></a></div>' +
         '<div class="order-three">' +
-          [['pending', '▤', '待接单'], ['accepted', '♡', '服务中'], ['completed', '◷', '已完成']].map(function (x) {
+          [['pending', ico('list'), '待接单'], ['accepted', ico('heart'), '服务中'], ['completed', ico('clock'), '已完成']].map(function (x) {
             var n = r.my_orders.filter(function (o) { return o.status === x[0]; }).length;
             return '<button data-action="client-tab" data-tab="orders"><i>' + x[1] + '</i>' + x[2] + (n ? ' · ' + n : '') + '</button>';
           }).join('') + '</div></div>' +
@@ -1928,14 +1910,14 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
               '<button class="btn btn-xs" style="margin-top:6px" data-action="client-order" data-service="' + v.id + '">点单</button></div></div>';
           }).join('') + '</div>' : '');
     } else if (S.clientTab === 'order') {
-      body = '<div class="csection"><div class="csection-head"><h3>🛒 挑选商品 / 打手</h3><a href="#" data-action="client-tab" data-tab="home">返回 ></a></div>' +
+      body = '<div class="csection"><div class="csection-head"><h3>' + ico('cart') + ' 挑选商品 / 打手</h3><a href="#" data-action="client-tab" data-tab="home">返回 ></a></div>' +
         '<div class="grid grid-2">' + r.services.map(function (v) {
           return '<div class="service-card"><img src="' + img(v.cover) + '" alt=""><div class="sb"><h4>' + esc(v.name) + '</h4><p>' + esc(v.category) + ' · ' + money0(v.price) + '/' + esc(v.unit) + '</p></div>' +
             '<button class="btn btn-xs" data-action="client-order" data-service="' + v.id + '">点单</button></div>';
         }).join('') + '</div></div>' +
         '<div class="csection"><div class="csection-head"><h3>在线打手</h3></div><div class="grid grid-2">' +
         r.staff.map(function (s) {
-          return '<div class="service-card"><img src="' + img(s.avatar) + '" alt=""><div class="sb"><h4>' + esc(s.name) + ' <span class="tiny dim">' + esc(s.rank) + '</span></h4><p>' + esc(s.game) + ' · ⭐' + Number(s.rating).toFixed(1) + ' · ' + money0(s.price) + '/小时</p></div>' +
+          return '<div class="service-card"><img src="' + img(s.avatar) + '" alt=""><div class="sb"><h4>' + esc(s.name) + ' <span class="tiny dim">' + esc(s.rank) + '</span></h4><p>' + esc(s.game) + ' · ' + Number(s.rating).toFixed(1) + ' · ' + money0(s.price) + '/小时</p></div>' +
             '<button class="btn btn-xs" data-action="client-order" data-staff="' + s.id + '">点 TA</button></div>';
         }).join('') + '</div></div>';
     } else if (S.clientTab === 'orders') {
@@ -1943,7 +1925,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         (c ? (r.my_orders.length ? r.my_orders.map(function (o) { return orderCard(o, false, site.id); }).join('') : '<div class="empty">还没有订单，去点一单吧</div>')
           : '<div class="empty">请先登录查看订单<br><button class="btn btn-sm" style="margin-top:12px" data-action="cust-auth">登录 / 注册</button></div>') + '</div>';
     } else if (S.clientTab === 'profile') {
-      body = '<div class="csection"><div class="csection-head"><h3>✎ 我的资料</h3></div>' +
+      body = '<div class="csection"><div class="csection-head"><h3>' + ico('edit') + ' 我的资料</h3></div>' +
         (c ? '<form data-form="cust-profile"><div class="field"><label>昵称</label><input class="input" name="nickname" value="' + esc(c.nickname) + '"></div>' +
           '<div class="field"><label>联系方式（打手接单后可见）</label><input class="input" name="contact" value="' + esc(c.contact || '') + '" placeholder="QQ / 微信 / 游戏 ID"></div>' +
           '<div class="field"><label>头像（可上传自己的图片，计入商家存储）</label><input class="input" name="avatar" value="' + esc(c.avatar || '') + '" placeholder="图片 URL 或留空用系统头像"></div>' +
@@ -1951,7 +1933,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
           '<div class="divider"></div><button class="btn btn-sm btn-ghost" data-action="cust-logout">退出登录</button>'
           : '<div class="empty">还没有登录<br><button class="btn btn-sm" style="margin-top:12px" data-action="cust-auth">注册 / 登录顾客账号</button></div>') + '</div>';
     } else if (S.clientTab === 'complaint') {
-      body = '<div class="csection"><div class="csection-head"><h3>📮 投诉建议</h3><span class="tiny dim">商家与超管都能看到</span></div>' +
+      body = '<div class="csection"><div class="csection-head"><h3>' + ico('mail') + ' 投诉建议</h3><span class="tiny dim">商家与超管都能看到</span></div>' +
         (c ? '<form data-form="complaint"><div class="field"><label>标题</label><input class="input" name="title" required placeholder="简单说下问题"></div>' +
           '<div class="field"><label>详细内容</label><textarea class="textarea" name="content" required></textarea></div>' +
           '<button class="btn btn-sm" type="submit">提交投诉</button></form>' +
@@ -1961,13 +1943,13 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
           }).join('') : '<div class="empty">暂无投诉</div>')
           : '<div class="empty">请先登录<br><button class="btn btn-sm" style="margin-top:12px" data-action="cust-auth">登录 / 注册</button></div>') + '</div>';
     } else if (S.clientTab === 'notice') {
-      body = '<div class="csection"><div class="csection-head"><h3>📢 店铺公告</h3></div>' +
+      body = '<div class="csection"><div class="csection-head"><h3>' + ico('notice') + ' 店铺公告</h3></div>' +
         (site.announcement_enabled ? '<p class="muted" style="line-height:2">' + esc(site.announcement_text).replace(/\n/g, '<br>') + '</p>' : '<div class="empty">本店暂未开启公告</div>') +
         '<div class="divider"></div><div class="about-grid" style="grid-template-columns:1fr 1fr">' +
         '<div><b>关于我们</b><small>总开发：' + esc(DEV) + '</small></div>' +
         '<div><b>联系我们</b><small>' + esc(QQ) + '</small></div></div></div>';
     } else if (S.clientTab === 'service') {
-      body = '<div class="csection"><div class="csection-head"><h3>🎧 客服</h3></div>' +
+      body = '<div class="csection"><div class="csection-head"><h3>' + ico('headset') + ' 客服</h3></div>' +
         '<p class="muted" style="line-height:2">订单问题请先在「我的订单」查看进度，或直接提交投诉，商家与超级管理员都会收到。<br>平台联系：' + esc(QQ) + '</p>' +
         '<button class="btn btn-sm" data-action="client-tab" data-tab="complaint">去投诉 / 反馈 →</button></div>';
     } else {
@@ -1977,13 +1959,12 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       '<p class="tiny dim" style="text-align:center;margin-top:16px">' + esc(BRAND) + ' · 总开发 ' + esc(DEV) + ' · ' + esc(QQ) + '</p>';
   }
 
-  // ================================================================ 超级管理后台
   function superShell(tab, content) {
-    var tabs = [['overview', '📊 平台概览'], ['applications', '📋 开站申请'], ['sites', '🏠 所有店铺'],
-      ['accounts', '👤 商家账号'], ['orders', '📦 全部订单'], ['customers', '🧑 全部顾客'],
-      ['complaints', '📮 全部投诉'], ['notices', '📢 平台公告']];
+    var tabs = [['overview', ' 平台概览'], ['applications', ' 开站申请'], ['sites', ' 所有店铺'],
+      ['accounts', ' 商家账号'], ['orders', ' 全部订单'], ['customers', ' 全部顾客'],
+      ['complaints', ' 全部投诉'], ['notices', ' 平台公告']];
     return '<div class="section-head" style="margin-top:0"><h2>超级管理后台<span class="en">SUPER ADMIN · 查看并管理所有</span></h2>' +
-      '<span class="badge gold">✦ ' + esc(S.me ? S.me.nickname : '') + ' · 总开发 ' + esc(DEV) + '</span></div>' +
+      '<span class="badge gold">' + ico('star') + ' ' + esc(S.me ? S.me.nickname : '') + ' · 总开发 ' + esc(DEV) + '</span></div>' +
       '<div class="admin-shell"><div class="admin-side panel">' + tabs.map(function (t) {
         return '<button class="' + (tab === t[0] ? 'active' : '') + '" data-action="super-tab" data-tab="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div><div class="admin-main">' + content + '</div></div>';
@@ -1992,7 +1973,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     setMode(''); setBg(null); mobileNav(null);
     if (!S.me) { location.hash = '#/login'; return; }
     if (S.me.role !== 'superadmin') {
-      $('#view').innerHTML = '<div class="panel panel-pad empty"><span class="em">🔒</span>超级管理后台仅平台总开发可进<br><a class="link-more" href="#/console">返回我的店铺</a></div>'; return;
+      $('#view').innerHTML = '<div class="panel panel-pad empty"><span class="em">' + ico('lock') + '</span>超级管理后台仅平台总开发可进<br><a class="link-more" href="#/console">返回我的店铺</a></div>'; return;
     }
     var tab = S.superTab, html = '';
     if (tab === 'overview') {
@@ -2072,7 +2053,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       html = '<div class="grid grid-2"><div class="panel panel-pad"><h3 style="margin:0 0 10px">发布平台公告</h3>' +
         '<form data-form="super-notice"><div class="field"><label>标题</label><input class="input" name="title" required></div>' +
         '<div class="field"><label>内容</label><textarea class="textarea" name="content"></textarea></div>' +
-        '<button class="btn btn-sm" type="submit">发布 ✦</button></form></div>' +
+        '<button class="btn btn-sm" type="submit">发布 ' + ico('star') + '</button></form></div>' +
         '<div class="panel panel-pad"><h3 style="margin:0 0 10px">系统信息</h3>' +
         '<p class="muted tiny" style="line-height:2">' + esc(BRAND) + '<br>总开发：' + esc(DEV) + '<br>联系我们：' + esc(QQ) + '<br>' +
         '系统内置 24 张插画 / 15 首 BGM / 1 段视频，不计入商家 100MB 配额。</p></div></div>';
@@ -2080,7 +2061,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     $('#view').innerHTML = superShell(tab, html);
   }
 
-  // ================================================================ 登录 / 弹窗
   function authHtml(tab) {
     var isLogin = tab === 'login';
     return '<div class="tabs"><button type="button" class="' + (isLogin ? 'active' : '') + '" data-action="switch-auth" data-tab="login">登录</button>' +
@@ -2090,15 +2070,13 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       (isLogin ? '' : '<div class="field"><label>昵称</label><input class="input" name="nickname" required placeholder="怎么称呼你"></div>' +
         '<div class="field"><label>邮箱（必须正规格式）</label><input class="input" name="email" required placeholder="name@example.com"></div>') +
       '<div class="field"><label>密码</label><input class="input" type="password" name="password" required placeholder="至少 6 位"></div>' +
-      '<button class="btn" type="submit" style="width:100%">' + (isLogin ? '进入平台 →' : '创建商家账号 ✦') + '</button></form>' +
-      '<div class="demo-tip">演示账号：<br><b>owner / Owner@123456</b> 商家（已有 2 店）<br>' +
-      '<b>admin / Admin@123456</b> 超级管理员 / 总开发 ' + esc(DEV) + '<br>' +
-      '<b>demo / Demo@123456</b> 另一商家（有 1 个待审申请）<br><span class="dim">上线后请立即改掉默认密码。</span></div>';
+      '<button class="btn" type="submit" style="width:100%">' + (isLogin ? '进入平台 →' : '创建商家账号 ') + '</button></form>' +
+      '';
   }
   function renderLogin() {
     setMode(''); setBg(null); mobileNav(null);
     $('#view').innerHTML = '<div class="panel auth-wrap fade-in"><div class="auth-art"><img src="' + img(3, 'full') + '" alt="">' +
-      '<div class="aa-text"><b>' + esc(BRAND) + ' ✦</b><p>商家登录后申请开通店铺，审核通过即可拥有独立站点、装扮后台与管理后台。顾客在店铺里单独注册。</p></div></div>' +
+      '<div class="aa-text"><b>' + esc(BRAND) + ' ' + ico('star') + '</b><p>商家登录后申请开通店铺，审核通过即可拥有独立站点、装扮后台与管理后台。顾客在店铺里单独注册。</p></div></div>' +
       '<div class="auth-form" id="authForm">' + authHtml(S.authTab) + '</div></div>';
   }
 
@@ -2113,16 +2091,16 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       (isLogin ? '' : '<div class="field"><label>昵称</label><input class="input" name="nickname" placeholder="别人看到的名字"></div>' +
         '<div class="field"><label>联系方式（打手接单后可见）</label><input class="input" name="contact" placeholder="QQ / 微信 / 游戏 ID"></div>') +
       '<div class="field"><label>密码</label><input class="input" type="password" name="password" required placeholder="至少 6 位"></div>' +
-      '<button class="btn" type="submit" style="width:100%">' + (isLogin ? '登录 →' : '注册并登录 ✦') + '</button></form>' +
-      '<div class="demo-tip">演示顾客：<b>user8025 / 123456</b>（ACE电竞旗舰店，余额 98.00）</div>', '');
+      '<button class="btn" type="submit" style="width:100%">' + (isLogin ? '登录 →' : '注册并登录 ') + '</button></form>' +
+      '', '');
   }
   function roleSheet() {
     var boss = S.clientRole === 'boss';
     openModal('切换身份',
       '<button class="role-opt ' + (boss ? 'active' : '') + '" data-action="set-role" data-role="boss">' +
-      '<span class="ro-radio">' + (boss ? '✓' : '') + '</span><span><b>我是老板</b><small>我要找打手帮我玩</small></span></button>' +
+      '<span class="ro-radio">' + (boss ? ico('check') : '') + '</span><span><b>我是老板</b><small>我要找打手帮我玩</small></span></button>' +
       '<button class="role-opt ' + (boss ? '' : 'active') + '" data-action="set-role" data-role="player">' +
-      '<span class="ro-radio">' + (boss ? '' : '✓') + '</span><span><b>我是大神</b><small>我就是打手，我来接单子</small></span></button>',
+      '<span class="ro-radio">' + (boss ? '' : ico('check')) + '</span><span><b>我是大神</b><small>我就是打手，我来接单子</small></span></button>',
       '', false, true);
   }
   function clientOrderModal(staffId, serviceId) {
@@ -2141,7 +2119,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       '<div class="field"><label>数量</label><input class="input" type="number" name="quantity" id="coQty" min="1" max="20" value="1"></div>' +
       '<div class="field"><label>备注给打手</label><textarea class="textarea" name="note" placeholder="例：我玩辅助，慢一点"></textarea></div>' +
       '<div class="panel" style="background:rgba(139,108,255,.07);box-shadow:none;padding:12px;margin-bottom:14px"><div style="display:flex;justify-content:space-between"><span class="muted">预计金额</span><b class="grad-text" id="coTotal" style="font-size:19px">¥ 0</b></div></div>' +
-      '<button class="btn" type="submit" style="width:100%">提交订单 ✦</button></form>', '', true);
+      '<button class="btn" type="submit" style="width:100%">提交订单 ' + ico('star') + '</button></form>', '', true);
     var calc = function () {
       var sel = $('#coService').selectedOptions[0];
       var st = r.staff.find(function (x) { return String(x.id) === $('#modalBox [name=staff_id]').value; });
@@ -2165,7 +2143,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       '<div class="field"><label>封面插画</label><select class="select" name="cover">' + themeOptions(v.cover) + '</select></div>' +
       '<div class="field full"><label>标签（逗号分隔）</label><input class="input" name="tags" value="' + esc((v.tags || []).join(', ')) + '"></div>' +
       '<div class="field full"><label>简介</label><textarea class="textarea" name="intro">' + esc(v.intro) + '</textarea></div>' +
-      '<div class="full"><button class="btn" type="submit" style="width:100%">保存 ✦</button></div></form>', '', true);
+      '<div class="full"><button class="btn" type="submit" style="width:100%">保存 ' + ico('star') + '</button></div></form>', '', true);
   }
   function serviceForm(siteId, v) {
     var x = v || { name: '', game: '全游戏', category: '陪玩上分', unit: '小时', price: 58, cover: '14', desc: '' };
@@ -2178,7 +2156,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       '<div class="field"><label>单价（元）</label><input class="input" type="number" name="price" min="1" value="' + esc(x.price) + '"></div>' +
       '<div class="field"><label>配图</label><select class="select" name="cover">' + themeOptions(x.cover) + '</select></div>' +
       '<div class="field full"><label>说明</label><textarea class="textarea" name="desc">' + esc(x.desc) + '</textarea></div>' +
-      '<div class="full"><button class="btn" type="submit" style="width:100%">保存 ✦</button></div></form>', '', true);
+      '<div class="full"><button class="btn" type="submit" style="width:100%">保存 ' + ico('star') + '</button></div></form>', '', true);
   }
   function reviewAppModal(id) {
     var apps = (S.superApps || []);
@@ -2194,10 +2172,9 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       '<div class="field"><label>默认背景插画</label><select class="select" name="bg_image">' + themeOptions('3') + '</select></div>' +
       '<div class="field"><label>审核结果</label><select class="select" name="status"><option value="approved">通过并开通</option><option value="rejected">驳回</option></select></div>' +
       '<div class="field full"><label>管理员备注（商家可见）</label><textarea class="textarea" name="admin_note" placeholder="填写相对应信息，例如域名解析说明"></textarea></div></div>' +
-      '<button class="btn" type="submit" style="width:100%">提交审核结果 ✦</button></form>', '', true);
+      '<button class="btn" type="submit" style="width:100%">提交审核结果 ' + ico('star') + '</button></form>', '', true);
   }
 
-  // ================================================================ 动作
   var ACTIONS = {
     'close-modal': function () { closeModal(); },
     'go': function (el) { location.hash = el.getAttribute('data-href'); },
@@ -2228,7 +2205,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     'set-template': async function (el) {
       var key = el.getAttribute('data-key'), t = TEMPLATES.find(function (x) { return x[0] === key; });
       var r = await api('PUT', '/sites/' + el.getAttribute('data-site'), { template: key, bg_image: t[3] });
-      S.activeSite = r.site; setBg(r.site); toast('已切换「' + t[1] + '」模板 ✦', 'ok'); route();
+      S.activeSite = r.site; setBg(r.site); toast('已切换「' + t[1] + '」模板 ', 'ok'); route();
     },
     'set-site-image': async function (el) {
       var r = await api('PUT', '/sites/' + el.getAttribute('data-site'), { bg_image: el.getAttribute('data-id') });
@@ -2236,11 +2213,11 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     },
     'toggle-site-bgm': async function (el) {
       var r = await api('PUT', '/sites/' + el.getAttribute('data-site'), { bgm_enabled: el.getAttribute('data-on') === '1' ? 0 : 1 });
-      S.activeSite = r.site; toast(r.site.bgm_enabled ? 'BGM 已开启 ♪' : 'BGM 已关闭', 'ok'); route();
+      S.activeSite = r.site; toast(r.site.bgm_enabled ? 'BGM 已开启 ' : 'BGM 已关闭', 'ok'); route();
     },
     'toggle-site-video': async function (el) {
       var r = await api('PUT', '/sites/' + el.getAttribute('data-site'), { bg_video: el.getAttribute('data-on') === '1' ? 0 : 1 });
-      S.activeSite = r.site; setBg(r.site); toast(r.site.bg_video ? '视频背景已启用 🎬' : '视频背景已关闭', 'ok'); route();
+      S.activeSite = r.site; setBg(r.site); toast(r.site.bg_video ? '视频背景已启用 ' : '视频背景已关闭', 'ok'); route();
     },
     'save-video-url': async function (el) {
       var url = $('#customVideoUrl').value.trim();
@@ -2258,7 +2235,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     'del-upload': async function (el) {
       if (!confirm('清理这个文件？空间会立即释放。')) return;
       var r = await api('DELETE', '/uploads/' + el.getAttribute('data-id'));
-      S.me.storage_used = r.storage_used; toast('已清理，释放空间 ✦', 'ok'); route();
+      S.me.storage_used = r.storage_used; toast('已清理，释放空间 ', 'ok'); route();
     },
     'new-staff': function (el) { staffForm(el.getAttribute('data-site'), null); },
     'edit-staff': function (el) {
@@ -2294,7 +2271,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       var staffId = sel ? Number(sel.value) : S.playerStaffId;
       if (!staffId) { toast('请先选择打手身份', 'err'); return; }
       await api('POST', '/s/' + encodeURIComponent(slug) + '/grab', { order_id: Number(el.getAttribute('data-id')), staff_id: staffId });
-      toast('抢单成功，联系方式已可见 ✦', 'ok'); route();
+      toast('抢单成功，联系方式已可见 ', 'ok'); route();
     },
     'client-tab': function (el) {
       S.clientTab = el.getAttribute('data-tab');
@@ -2305,7 +2282,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     'switch-role': function () { roleSheet(); },
     'set-role': function (el) {
       S.clientRole = el.getAttribute('data-role'); closeModal();
-      toast(S.clientRole === 'player' ? '已切换为「我是大神」⚡' : '已切换为「我是老板」', 'ok'); route();
+      toast(S.clientRole === 'player' ? '已切换为「我是大神」' : '已切换为「我是老板」', 'ok'); route();
     },
     'cust-auth': function () { custAuthModal(S.publicSite.slug, 'login'); },
     'cust-switch': function (el) { custAuthModal(S.publicSite.slug, el.getAttribute('data-tab')); },
@@ -2313,17 +2290,17 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       await api('POST', '/s/' + encodeURIComponent(S.publicSite.slug) + '/auth/logout');
       S.customer = null; toast('已退出顾客账号', 'ok'); route();
     },
-    'commission': function () { toast('佣金功能由商家在后台配置，当前演示显示余额', 'ok'); },
+    'commission': function () { toast('佣金功能由商家在后台配置，显示余额', 'ok'); },
     'recharge': function () {
       openModal('余额充值',
         '<form data-form="recharge" data-slug="' + esc(S.publicSite.slug) + '"><div class="field"><label>充值金额（元）</label>' +
         '<input class="input" type="number" name="amount" min="1" max="9999" value="50"></div>' +
-        (S.publicSite.pay_enabled ? '<div class="apply-note">本店已配置易支付：' + esc(S.publicSite.pay_api || '未填 API') + '（演示环境不发起真实扣款）</div>' : '<div class="apply-note">当前为演示充值，正式上线后由商家在「易支付」里配置自己的收款通道。</div>') +
+        (S.publicSite.pay_enabled ? '<div class="apply-note">本店已配置易支付：' + esc(S.publicSite.pay_api || '未填 API') + '（配置保存后不发起真实扣款）</div>' : '<div class="apply-note">充值通道由商家在「易支付」里配置。</div>') +
         '<button class="btn" type="submit" style="width:100%;margin-top:14px">确认充值</button></form>', '');
     },
     'preview-audio': function (el) {
       setBgmByFile(el.getAttribute('data-file'));
-      if (audio) audio.play().then(function () { S.bgmOn = true; $('#musicBar').hidden = false; toast('试听中 ♪', 'ok'); }).catch(function () { toast('再点一次即可播放', 'err'); });
+      if (audio) audio.play().then(function () { S.bgmOn = true; $('#musicBar').hidden = false; toast('试听中 ', 'ok'); }).catch(function () { toast('再点一次即可播放', 'err'); });
     },
     'review-app': function (el) { reviewAppModal(el.getAttribute('data-id')); },
     'super-add-app': function () {
@@ -2333,7 +2310,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         accs.map(function (a) { return '<option value="' + a.id + '">' + esc(a.nickname) + '（@' + esc(a.username) + '）</option>'; }).join('') + '</select></div>' +
         '<div class="apply-grid"><div class="field"><label>项目名称</label><input class="input" name="project_name" required></div>' +
         '<div class="field"><label>域名</label><input class="input" name="domain" required value="new.example.com"></div></div>' +
-        '<button class="btn" type="submit" style="width:100%">添加申请 ✦</button></form>', '', true);
+        '<button class="btn" type="submit" style="width:100%">添加申请 ' + ico('star') + '</button></form>', '', true);
     },
     'super-toggle-site': async function (el) {
       await api('PUT', '/super/sites/' + el.getAttribute('data-id'), { status: el.getAttribute('data-status') === 'online' ? 'offline' : 'online' });
@@ -2359,12 +2336,11 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     'bgm-next': function () { nextBgm(1); },
   };
 
-  // select / range 特殊监听
   document.addEventListener('change', function (e) {
     var el = e.target, act = el && el.getAttribute ? el.getAttribute('data-action') : '';
     if (act === 'site-bgm-select') {
       api('PUT', '/sites/' + el.getAttribute('data-site'), { bgm_track: el.value }).then(function (r) {
-        S.activeSite = r.site; toast('BGM 换成「' + audioName(el.value) + '」♪', 'ok');
+        S.activeSite = r.site; toast('BGM 换成「' + audioName(el.value) + '」', 'ok');
       }).catch(function (err) { toast(err.message, 'err'); });
     } else if (act === 'site-volume') {
       api('PUT', '/sites/' + el.getAttribute('data-site'), { bgm_volume: Number(el.value) }).catch(function () { });
@@ -2377,7 +2353,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     }
   });
 
-  // ================================================================ BGM
   var audio;
   function setBgmByFile(f) {
     if (!audio) audio = $('#bgmAudio');
@@ -2398,10 +2373,9 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
   }
   function syncBgm() {
     $('#bgmBtn').classList.toggle('on', S.bgmOn);
-    if (!S.publicSite || !S.publicSite.bgm_enabled) $('#bgmState').textContent = S.bgmOn ? '播放中 · ' + AUDIO[prefs.bgmIdx][1] : '已关闭';
+    if (!S.publicSite || !S.publicSite.bgm_enabled) setBgmState();
   }
 
-  // ================================================================ 表单
   async function handleForm(e) {
     e.preventDefault();
     var form = e.target, name = form.getAttribute('data-form'), d = {};
@@ -2409,17 +2383,17 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     try {
       if (name === 'login' || name === 'register') {
         var r = await api('POST', '/auth/' + name, d);
-        S.me = r.user; updateAuthUI(); closeModal(); toast('欢迎回来，' + S.me.nickname + ' ✦', 'ok');
+        S.me = r.user; updateAuthUI(); closeModal(); toast('欢迎回来，' + S.me.nickname + ' ' + ico('star'), 'ok');
         location.hash = S.me.role === 'superadmin' ? '#/super' : '#/console';
       } else if (name === 'apply') {
         if (!validDomain(d.domain)) { toast('专属域名格式不正确，例如 shop.example.com', 'err'); return; }
         if (!validEmail(d.email)) { toast('邮箱必须是正规格式', 'err'); return; }
         await api('POST', '/applications', d);
-        toast('申请已提交，等待超级管理员审核 ✦', 'ok'); form.reset(); refreshMyApps();
+        toast('申请已提交，等待超级管理员审核 ', 'ok'); form.reset(); refreshMyApps();
       } else if (name === 'site-base' || name === 'notice-text' || name === 'pay' || name === 'domain') {
         var sid = S.activeSite.id;
         var rr = await api('PUT', '/sites/' + sid, d);
-        S.activeSite = rr.site; setBg(rr.site); toast('已保存 ✦', 'ok'); route();
+        S.activeSite = rr.site; setBg(rr.site); toast('已保存 ', 'ok'); route();
       } else if (name === 'staff') {
         await api('POST', '/sites/' + d.site_id + '/staff/save', {
           id: d.id ? Number(d.id) : undefined, name: d.name, game: d.game, rank: d.rank,
@@ -2445,13 +2419,13 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
         });
         await api('POST', '/uploads', { name: f.name, size: size, type: d.type, site_id: Number(d.site_id), data: dataUrl });
         S.me.storage_used = (S.me.storage_used || 0) + size;
-        toast('上传成功，已计入 100MB 配额 ✦', 'ok'); route();
+        toast('上传成功，已计入 100MB 配额 ', 'ok'); route();
       } else if (name === 'review') {
         var rv = await api('PUT', '/applications/' + d.id, {
           status: d.status, admin_note: d.admin_note, template: d.template,
           bg_image: d.bg_image, domain: d.domain,
         });
-        closeModal(); toast(rv.application.status === 'approved' ? '已通过，店铺已生成，商家那边现在能看到了 ✦' : '已驳回申请', 'ok'); route();
+        closeModal(); toast(rv.application.status === 'approved' ? '已通过，店铺已生成，商家那边现在能看到了 ' : '已驳回申请', 'ok'); route();
       } else if (name === 'super-add') {
         await api('POST', '/applications/super-add', d); closeModal(); toast('申请已添加', 'ok'); route();
       } else if (name === 'super-notice') {
@@ -2460,16 +2434,16 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       } else if (name === 'cust-login' || name === 'cust-register') {
         var slug = form.getAttribute('data-slug'), kind = name === 'cust-login' ? 'login' : 'register';
         var cr = await api('POST', '/s/' + encodeURIComponent(slug) + '/auth/' + kind, d);
-        S.customer = cr.customer; closeModal(); toast('欢迎，' + cr.customer.nickname + ' ✦', 'ok'); route();
+        S.customer = cr.customer; closeModal(); toast('欢迎，' + cr.customer.nickname + ' ' + ico('star'), 'ok'); route();
       } else if (name === 'cust-profile') {
         var cp = await api('PUT', '/s/' + encodeURIComponent(S.publicSite.slug) + '/profile', d);
-        S.customer = cp.customer; toast('资料已保存，打手接单后能看到联系方式 ✦', 'ok'); route();
+        S.customer = cp.customer; toast('资料已保存，打手接单后能看到联系方式 ', 'ok'); route();
       } else if (name === 'recharge') {
         var rc = await api('POST', '/s/' + encodeURIComponent(S.publicSite.slug) + '/recharge', { amount: Number(d.amount) });
         closeModal(); toast('充值成功，当前余额 ' + money(rc.balance), 'ok'); route();
       } else if (name === 'complaint') {
         await api('POST', '/s/' + encodeURIComponent(S.publicSite.slug) + '/complaint', d);
-        toast('投诉已提交，商家与超级管理员都能看到 ✦', 'ok'); form.reset(); route();
+        toast('投诉已提交，商家与超级管理员都能看到 ', 'ok'); form.reset(); route();
       } else if (name === 'client-order') {
         var co = await api('POST', '/s/' + encodeURIComponent(d.slug) + '/order', {
           staff_id: Number(d.staff_id), service_id: Number(d.service_id),
@@ -2481,7 +2455,6 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
     } catch (err) { toast(err.message || '操作失败', 'err'); }
   }
 
-  // ================================================================ 路由
   async function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     var head = parts[0] || '';
@@ -2508,7 +2481,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
       else if (head === 'super') await renderSuper();
       else await renderHome();
     } catch (err) {
-      $('#view').innerHTML = '<div class="panel panel-pad empty"><span class="em">⚠</span>' + esc(err.message || '加载失败') +
+      $('#view').innerHTML = '<div class="panel panel-pad empty"><span class="em">' + ico('alert') + '</span>' + esc(err.message || '加载失败') +
         '<div class="btn-row" style="justify-content:center;margin-top:16px"><button class="btn btn-sm" data-action="retry">重新加载</button></div></div>';
     }
     updateAuthUI();
@@ -2546,7 +2519,7 @@ var IMG_FULL = {"1": "data:image/webp;base64,UklGRvbCAABXRUJQVlA4IOrCAACQ4gSdASp
 
   async function boot() {
     bind(); setBg(null);
-    $('#modeHint').textContent = 'Cloudflare Pages · 总开发 ' + DEV;
+    void 0;
     if (DEMO) { var db = loadDB(); S.me = publicU(demoMe(db)); }
     else { try { S.me = (await api('GET', '/auth/me')).user; } catch (e) { S.me = null; } }
     updateAuthUI(); await route();

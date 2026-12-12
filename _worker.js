@@ -1,9 +1,3 @@
-// ============================================================================
-//  Totrfr电竞平台 · 多店陪玩系统
-//  Cloudflare Pages Functions — /api/*  |  D1 自动建表 + 演示数据
-//  商家 / 打手 / 商家后台 / 顾客 / 超级管理  五端一体
-//  总开发：Totrfr
-// ============================================================================
 
                                                                                                                     
                                
@@ -271,7 +265,7 @@ async function ensureReady(env     )                {
     const p = (q        , ...v           ) => env.DB.prepare(q).bind(...v);
     await env.DB.batch([
       p('INSERT OR IGNORE INTO accounts (username,nickname,email,password_hash,salt,role,avatar,storage_used) VALUES (?,?,?,?,?,?,?,?)',
-        'admin', '总开发', 'admin@totrfr.com', h1, s1, 'superadmin', '23', 0),
+        'admin', '平台管理', 'admin@totrfr.com', h1, s1, 'superadmin', '23', 0),
       p('INSERT OR IGNORE INTO accounts (username,nickname,email,password_hash,salt,role,avatar,storage_used) VALUES (?,?,?,?,?,?,?,?)',
         'owner', '阿柒', 'owner@example.com', h2, s2, 'user', '14', 2516582),
       p('INSERT OR IGNORE INTO accounts (username,nickname,email,password_hash,salt,role,avatar,storage_used) VALUES (?,?,?,?,?,?,?,?)',
@@ -283,19 +277,19 @@ async function ensureReady(env     )                {
          VALUES (2,?,?,?,?,?,?,?,?,?,?,?)`, 'sky-club', '苍穹陪玩社', '认真上分，也认真复盘 ✦', 'sky.example.com', 'apple', '2', 1, 'track-3.mp3', 1,
         '本店已开启动态视频背景，欢迎体验。', 176),
       p(`INSERT OR IGNORE INTO sites (owner_id,slug,name,tagline,custom_domain,template,bg_image,bg_video,bgm_track,bgm_enabled,announcement_text,views)
-         VALUES (3,?,?,?,?,?,?,?,?,?,?,?)`, 'cat-house', '猫猫陪玩屋', '喵一声，这局就交给我 🐾', 'cat.example.com', 'pinkblue', '19', 0, 'bgm-5.mp3', 1,
-        '点猫猫请在备注里写「要喵一声」。', 512),
+         VALUES (3,?,?,?,?,?,?,?,?,?,?,?)`, 'cat-house', '星屿陪玩屋', '这局交给我', 'cat.example.com', 'pinkblue', '19', 0, 'bgm-5.mp3', 1,
+        '下单请在备注里写清需求。', 512),
       p(`INSERT OR IGNORE INTO applications (account_id,project_name,domain,email,note) VALUES (3,?,?,?,?)`,
         '第二家分店', 'two.example.com', 'demo@example.com', '想再开一个分店'),
       p(`INSERT OR IGNORE INTO notices (title,content) VALUES (?,?)`,
         'Totrfr电竞平台 开放商家入驻', '提交开站申请 → 超级管理员审核通过 → 即可拥有自己的独立陪玩站。'),
       p(`INSERT OR IGNORE INTO notices (title,content) VALUES (?,?)`,
-        '每个商家总存储 100MB', '自己上传的图片 / 音乐 / 视频计入配额，系统内置 24 张插画、15 首 BGM 与猫猫视频不占额度，可随时清理。'),
+        '每个商家总存储 100MB', '自己上传的图片 / 音乐 / 视频计入配额，系统内置 24 张插画、15 首 BGM 与动态视频不占额度，可随时清理。'),
     ]);
     const staffPool = [
       ['小鸟游', '无畏契约', '辐能战魂', '10', '14', 68, '["声音好听","耐心教学","不压力"]', '前职业青训，上分稳、会报点。'],
       ['白洲', '英雄联盟', '最强王者', '2', '8', 55, '["辅助专精","心态超好"]', '软辅硬辅都能玩，逆风也不摆烂。'],
-      ['猫猫', '王者荣耀', '荣耀王者', '5', '19', 48, '["全能补位","话痨"]', '五个位置都能补，边打边聊。'],
+      ['星野', '王者荣耀', '荣耀王者', '5', '19', 48, '["全能补位","话痨"]', '五个位置都能补，边打边聊。'],
       ['星野', '无畏契约', '不朽三', '4', '1', 88, '["残局大师","复盘党"]', '点单附赠赛后复盘。'],
     ];
     const svcPool = [
@@ -322,11 +316,11 @@ async function ensureReady(env     )                {
       p(`INSERT INTO site_orders (site_id,order_no,customer_id,customer_name,contact,staff_id,staff_name,service_name,unit,quantity,unit_price,total,note,status,rating,comment,created_at)
          VALUES (1,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, 'TF20261208001', 2, '阿泽', '微信 aze_77', 1, '小鸟游', '甜蜜陪玩 · 按小时', '小时', 2, 68, 136, '我玩哨位', 'completed', 5, '报点超清楚！', '2026-12-08 20:10'),
       p(`INSERT INTO site_orders (site_id,order_no,customer_id,customer_name,contact,staff_id,staff_name,service_name,unit,quantity,unit_price,total,note,status,rating,comment,created_at)
-         VALUES (1,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, 'TF20261210002', 1, '用户8025', 'QQ 4834_1', 3, '猫猫', '娱乐匹配局', '局', 1, 48, 48, '随便玩', 'pending', 0, '', '2026-12-10 19:30'),
+         VALUES (1,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, 'TF20261210002', 1, '用户8025', 'QQ 4834_1', 3, '星野', '娱乐匹配局', '局', 1, 48, 48, '随便玩', 'pending', 0, '', '2026-12-10 19:30'),
       p(`INSERT INTO site_orders (site_id,order_no,customer_id,customer_name,contact,staff_id,staff_name,service_name,unit,quantity,unit_price,total,note,status,rating,comment,created_at)
          VALUES (2,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, 'TF20261211003', 2, '阿泽', '微信 aze_77', 5, '小鸟游', '排位上分 · 单局', '局', 3, 68, 204, '想练决斗', 'accepted', 0, '', '2026-12-11 14:02'),
       p(`INSERT INTO site_orders (site_id,order_no,customer_id,customer_name,contact,staff_id,staff_name,service_name,unit,quantity,unit_price,total,note,status,rating,comment,created_at)
-         VALUES (3,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, 'TF20261207004', 3, '布丁', 'QQ 556677', 9, '猫猫', '甜蜜陪玩 · 按小时', '小时', 1, 48, 48, '要喵一声', 'completed', 5, '真的喵了哈哈', '2026-12-07 15:20'),
+         VALUES (3,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, 'TF20261207004', 3, '布丁', 'QQ 556677', 9, '星野', '甜蜜陪玩 · 按小时', '小时', 1, 48, 48, '配合默契', 'completed', 5, '体验很好', '2026-12-07 15:20'),
       p('INSERT INTO complaints (site_id,customer_id,customer_name,title,content,status,created_at) VALUES (1,?,?,?,?,?,?)',
         1, '用户8025', '打手迟到', '约好 8 点，8 点 20 才上线，希望能改时间。', 'open', '2026-12-09 22:10'),
       p('INSERT INTO uploads (account_id,site_id,name,size,type,data,created_at) VALUES (2,?,?,?,?,?,?)', 1, '店招-示例.png', 1258291, 'image', '', '2026-12-02 11:00'),
@@ -337,7 +331,6 @@ async function ensureReady(env     )                {
   ready = true;
 }
 
-// ---- 视图
 const SITE_VIEW = `SELECT s.*, a.nickname AS owner_name,
   (SELECT COUNT(*) FROM site_staff t WHERE t.site_id=s.id) AS staff_count,
   (SELECT COUNT(*) FROM site_services v WHERE v.site_id=s.id) AS service_count,
@@ -373,7 +366,7 @@ function assetsPayload() {
   return {
     images: THEME_NAMES.map((n, i) => ({ id: i + 1, name: n })),
     audio: AUDIO_FILES.map((f, i) => ({ file: f, name: AUDIO_NAMES[i] })),
-    video: [{ file: CAT_VIDEO, name: '猫猫视频 · 系统素材，不占存储' }],
+    video: [{ file: CAT_VIDEO, name: '动态视频 · 系统素材，不占存储' }],
     templates: TEMPLATES.map((t) => ({ key: t[0], name: t[1], bg: t[2] })),
     note: '系统内置素材不计入商家 100MB 配额',
   };
@@ -394,7 +387,6 @@ async function onRequest(ctx     )                    {
     const user = await currentUser(env, request);
     const cust = await currentCustomer(env, request);
 
-    // -------------------------------------------------- 商家认证
     if (head === 'auth') {
       if (method === 'POST' && a === 'register') {
         const d = await body(request);
@@ -444,7 +436,6 @@ async function onRequest(ctx     )                    {
       }
     }
 
-    // -------------------------------------------------- 平台首页 / 素材
     if (head === 'platform' && method === 'GET') {
       const [stats, notices] = await Promise.all([
         env.DB.prepare(`SELECT (SELECT COUNT(*) FROM accounts WHERE role='user') AS accounts,
@@ -458,7 +449,6 @@ async function onRequest(ctx     )                    {
     }
     if (head === 'assets' && method === 'GET') return ok(assetsPayload());
 
-    // -------------------------------------------------- 开站申请（审核制）
     if (head === 'applications') {
       if (method === 'GET' && !a) {
         const guard = requireUser(user); if (guard) return guard;
@@ -511,7 +501,7 @@ async function onRequest(ctx     )                    {
             q('INSERT INTO site_staff (site_id,name,game,rank,avatar,cover,price,tags,intro,rating,orders,hot) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
               siteId, '白洲', '英雄联盟', '最强王者', '2', '8', 55, '["辅助专精"]', '软辅硬辅都能玩。', 4.9, 165, 0),
             q('INSERT INTO site_staff (site_id,name,game,rank,avatar,cover,price,tags,intro,rating,orders,hot) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-              siteId, '猫猫', '王者荣耀', '荣耀王者', '5', '19', 48, '["全能补位"]', '五个位置都能补。', 5.0, 203, 0),
+              siteId, '星野', '王者荣耀', '荣耀王者', '5', '19', 48, '["全能补位"]', '五个位置都能补。', 5.0, 203, 0),
             q('INSERT INTO site_staff (site_id,name,game,rank,avatar,cover,price,tags,intro,rating,orders,hot) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
               siteId, '星野', '无畏契约', '不朽三', '4', '1', 88, '["复盘党"]', '点单附赠赛后复盘。', 4.8, 96, 0),
             q('INSERT INTO site_services (site_id,name,game,category,unit,price,cover,description) VALUES (?,?,?,?,?,?,?,?)',
@@ -530,7 +520,6 @@ async function onRequest(ctx     )                    {
       }
     }
 
-    // -------------------------------------------------- 我的店铺
     if (head === 'sites') {
       if (method === 'GET' && !a) {
         const guard = requireUser(user); if (guard) return guard;
@@ -579,7 +568,6 @@ async function onRequest(ctx     )                    {
         const fresh = await env.DB.prepare(SITE_VIEW + ' WHERE s.id=?').bind(num(a)).first     ();
         return ok({ site: fresh ?? {} });
       }
-      // 打手 / 商品 / 订单 / 投诉
       if (a && b === 'staff' && c === 'save' && method === 'POST') {
         const guard = requireUser(user); if (guard) return guard;
         const s = await ownedSite(env, user , num(a)); if (!s) return fail('无权操作', 404);
@@ -641,7 +629,6 @@ async function onRequest(ctx     )                    {
       }
     }
 
-    // -------------------------------------------------- 上传 / 清理（100MB）
     if (head === 'uploads') {
       if (method === 'GET') {
         const guard = requireUser(user); if (guard) return guard;
@@ -670,7 +657,6 @@ async function onRequest(ctx     )                    {
       }
     }
 
-    // -------------------------------------------------- 公开店铺 + 顾客系统
     if (head === 's' && a) {
       const slug = decodeSlug(a);
       const ps = await env.DB.prepare("SELECT * FROM sites WHERE slug=? AND status='online'").bind(slug).first     ();
@@ -777,7 +763,6 @@ async function onRequest(ctx     )                    {
       }
     }
 
-    // -------------------------------------------------- 超级管理后台
     if (head === 'super') {
       const guard = requireSuper(user); if (guard) return guard;
       if (a === 'overview' && method === 'GET') {
@@ -863,8 +848,6 @@ async function onRequest(ctx     )                    {
 }
 
 
-// ---- Cloudflare Pages Advanced Mode 入口 ----
-// 静态文件（index.html）走 ASSETS；/api/* 走上面的 D1 后端
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
